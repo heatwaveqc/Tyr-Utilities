@@ -2,6 +2,8 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.148'
 }
+version = '0.1.0-dev'
+base { archivesName = 'tmm_safe_spawn' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = '21.1.265'
@@ -14,7 +16,7 @@ neoForge {
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 // Only compile and isolated Java mains; no game bootstrap, runServer or packaging.
-def checks = ['SafeSpawnSearchTest', 'NoiseColumnOracleTest', 'CandidateLocatorTest', 'SeaBandProbe']
+def checks = ['SafeSpawnSearchTest', 'NoiseColumnOracleTest', 'CandidateLocatorTest', 'SeaBandProbe', 'SafeSpawnPolicyTest']
 def checkTasks = checks.collect { name ->
     tasks.register("run${name}", JavaExec) {
         dependsOn tasks.named('testClasses')
