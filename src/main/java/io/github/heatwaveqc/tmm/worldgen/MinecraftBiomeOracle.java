@@ -14,6 +14,28 @@ public final class MinecraftBiomeOracle {
 
     public static NoiseColumnOracle create(ServerLevel level, SafeSpawnSearch.Settings settings,
                                            long maxSamples, int maxColumns) {
+        return createForHeightRange(level, settings, maxSamples, maxColumns,
+            level.getMinBuildHeight(), level.getMaxBuildHeight());
+    }
+
+    /**
+     * Experimental measurement only: effective biome at the water surface
+     * (sea level - 1), allowing every vertical corner of biome zoom.
+     * Not a proof about other heights, and must not certify production spawn.
+     */
+    public static NoiseColumnOracle createSeaSurfaceDiagnostic(ServerLevel level,
+            SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns) {
+        int waterY = level.getChunkSource().getGenerator().getSeaLevel() - 1;
+        int minQuart = Math.floorDiv(level.getMinBuildHeight(), 4);
+        int maxQuart = Math.floorDiv(level.getMaxBuildHeight()-1, 4);
+        int low = Math.clamp(Math.floorDiv(waterY-2,4), minQuart, maxQuart);
+        int high = Math.clamp(Math.floorDiv(waterY-2,4)+1, minQuart, maxQuart);
+        return createForHeightRange(level, settings, maxSamples, maxColumns, low*4, (high+1)*4);
+    }
+
+    private static NoiseColumnOracle createForHeightRange(ServerLevel level,
+            SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns,
+            int minY, int maxYExclusive) {
         var chunks = level.getChunkSource();
         var generator = chunks.getGenerator();
         BiomeSource source = generator.getBiomeSource();
@@ -27,7 +49,7 @@ public final class MinecraftBiomeOracle {
             (x, y, z) -> radii.computeIfAbsent(source.getNoiseBiome(x, y, z, sampler),
                 holder -> holder.unwrapKey().map(key ->
                     exclusions.getOrDefault(key.location().toString(), 0)).orElse(-1)),
-            level.getMinBuildHeight(), level.getMaxBuildHeight(), generator.getSeaLevel(),
+            minY, maxYExclusive, generator.getSeaLevel(),
             maxRadius, maxSamples, maxColumns);
     }
 }
