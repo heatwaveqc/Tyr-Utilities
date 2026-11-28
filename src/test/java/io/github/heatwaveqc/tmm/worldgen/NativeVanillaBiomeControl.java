@@ -1,9 +1,7 @@
 package io.github.heatwaveqc.tmm.worldgen;
 
-import net.minecraft.SharedConstants;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.registries.VanillaRegistries;
-import net.minecraft.server.Bootstrap;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists;
@@ -11,14 +9,14 @@ import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import java.util.Set;
 import java.util.HashSet;
+import org.junit.jupiter.api.Test;
 
 /** Real vanilla Minecraft noise control, NOT Tectonic or a server boot. */
 public final class NativeVanillaBiomeControl {
     private static final String[] IDS={"minecraft:frozen_ocean","minecraft:deep_frozen_ocean"};
     private static final long[] SEEDS={424242,42,0,-1,8675309};
-    public static void main(String[] args) {
-        SharedConstants.tryDetectVersion();
-        Bootstrap.bootStrap();
+    @Test
+    public void sampleNativeVanillaClimate() {
         var registries=VanillaRegistries.createLookup();
         var noise=registries.lookupOrThrow(Registries.NOISE_SETTINGS)
             .getOrThrow(NoiseGeneratorSettings.OVERWORLD).value();
