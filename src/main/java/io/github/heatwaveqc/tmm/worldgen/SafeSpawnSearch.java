@@ -43,6 +43,10 @@ public final class SafeSpawnSearch {
             return exclusionRadius(tileX, tileZ);
         }
     }
+    /** Positive hits may reject a candidate; a miss never establishes safety. */
+    @FunctionalInterface public interface CandidateLocator {
+        boolean hasNearbyExcludedBiome(Point candidate);
+    }
     /** The underlying oracle has its own hard resource limit. */
     public static final class OracleBudgetExceeded extends RuntimeException {
         public OracleBudgetExceeded(String message) { super(message); }
@@ -64,6 +68,13 @@ public final class SafeSpawnSearch {
     public static Result find(Point origin, long seed, Settings s,
                               TileOracle oracle, Predicate<Point> cheapLand,
                               Predicate<Point> verifiedLand) {
+        return find(origin, seed, s, oracle, cheapLand, verifiedLand, p -> false);
+    }
+
+    public static Result find(Point origin, long seed, Settings s,
+                              TileOracle oracle, Predicate<Point> cheapLand,
+                              Predicate<Point> verifiedLand, CandidateLocator locator) {
+        Objects.requireNonNull(locator);
         Objects.requireNonNull(origin); Objects.requireNonNull(s);
         Objects.requireNonNull(oracle); Objects.requireNonNull(cheapLand);
         Objects.requireNonNull(verifiedLand);
@@ -74,6 +85,9 @@ public final class SafeSpawnSearch {
             if (!cheapLand.test(p)) continue;
             checked++;
             if (max > 0) {
+                // Locator is only a rejection accelerator; every miss still
+                // goes through conservative tile verification.
+                if (locator.hasNearbyExcludedBiome(p)) continue;
                 Check coarse = scan(p, max, STRIDE, oracle, budget);
                 if (coarse == Check.BUDGET) return result(Status.PROBE_BUDGET_EXHAUSTED, null, budget, checked);
                 if (coarse == Check.REJECTED) continue;
