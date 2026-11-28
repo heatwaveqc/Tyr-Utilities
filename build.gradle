@@ -5,10 +5,10 @@ plugins {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
     version = '21.1.265'
-    mods { tmm_safe_spawn_audit { sourceSet sourceSets.main } }
+    mods { tmm_safe_spawn { sourceSet sourceSets.main } }
     unitTest {
         enable()
-        testedMod = mods.tmm_safe_spawn_audit
+        testedMod = mods.tmm_safe_spawn
     }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
