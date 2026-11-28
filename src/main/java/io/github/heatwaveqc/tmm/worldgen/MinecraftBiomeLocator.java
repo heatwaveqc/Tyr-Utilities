@@ -15,6 +15,7 @@ import net.minecraft.util.RandomSource;
 public final class MinecraftBiomeLocator implements SafeSpawnSearch.CandidateLocator {
     private static final int QUART_INCREMENT = 16; // 64 blocks
     private static final int MAX_CALLS = 64;
+    private static final int MAX_LOCATOR_RADIUS = 2000;
     private final ServerLevel level;
     private final Map<Integer, Set<String>> byRadius = new TreeMap<>();
     private int calls;
@@ -39,7 +40,7 @@ public final class MinecraftBiomeLocator implements SafeSpawnSearch.CandidateLoc
             calls++;
             int radius = group.getKey();
             var hit = source.findBiomeHorizontal(candidate.x(), y, candidate.z(),
-                radius, QUART_INCREMENT,
+                Math.min(radius, MAX_LOCATOR_RADIUS), QUART_INCREMENT,
                 holder -> holder.unwrapKey().map(key ->
                     group.getValue().contains(key.location().toString())).orElse(false),
                 RandomSource.create(level.getSeed()), true, sampler);
