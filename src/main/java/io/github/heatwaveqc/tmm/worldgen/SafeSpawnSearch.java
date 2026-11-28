@@ -38,6 +38,14 @@ public final class SafeSpawnSearch {
      */
     @FunctionalInterface public interface TileOracle {
         int exclusionRadius(int tileX, int tileZ);
+        /** Cheap rejection only. Zero here never certifies a tile. */
+        default int coarseExclusionRadius(int tileX, int tileZ) {
+            return exclusionRadius(tileX, tileZ);
+        }
+    }
+    /** The underlying oracle has its own hard resource limit. */
+    public static final class OracleBudgetExceeded extends RuntimeException {
+        public OracleBudgetExceeded(String message) { super(message); }
     }
     public enum Status { FOUND, NO_CANDIDATE, PROBE_BUDGET_EXHAUSTED }
     public record Result(Status status, Optional<Point> position, long probes,
@@ -118,7 +126,13 @@ public final class SafeSpawnSearch {
                 if (distance2 > max2) continue;
                 if (b.used >= b.max) return Check.BUDGET;
                 b.used++;
-                int radius = oracle.exclusionRadius(x,z);
+                int radius;
+                try {
+                    radius = stride == 1 ? oracle.exclusionRadius(x,z)
+                        : oracle.coarseExclusionRadius(x,z);
+                } catch (OracleBudgetExceeded exhausted) {
+                    return Check.BUDGET;
+                }
                 if (radius < 0 || radius > max) return Check.REJECTED;
                 if (radius > 0 && distance2 <= square(radius)) return Check.REJECTED;
             }
