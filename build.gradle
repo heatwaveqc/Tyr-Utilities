@@ -2,11 +2,11 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.148'
 }
-version = '0.1.0-dev'
-base { archivesName = 'tmm_safe_spawn' }
+version = project.mod_version
+base { archivesName = project.mod_id }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
-    version = '21.1.265'
+    version = project.neo_version
     mods { tmm_safe_spawn { sourceSet sourceSets.main } }
     unitTest {
         enable()
@@ -43,3 +43,13 @@ tasks.named('test', Test) {
     maxHeapSize = '2g'
     testLogging { events 'passed', 'failed', 'skipped'; showStandardStreams = true; exceptionFormat = 'full' }
 }
+
+// First-party runtime selector requires exact archive metadata and root notices.
+tasks.named('processResources', ProcessResources) {
+    inputs.properties(mod_id: mod_id, mod_version: mod_version, mod_license: mod_license)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(mod_id: mod_id, mod_version: mod_version, mod_license: mod_license)
+    }
+}
+tasks.named('jar', Jar) { from('LICENSE', 'THIRD_PARTY_NOTICES.md') }
+tasks.named('check') { dependsOn tasks.named('offlineChecks') }
