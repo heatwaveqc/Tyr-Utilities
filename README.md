@@ -103,3 +103,40 @@ remain uncompiled against the game. Next pass: exact version compile and
 actual biome resolver audit, compare narrow/full diagnostic on multiple seeds
 and actual surface biome boundaries, then wire world creation event, config,
 land validation and bounded fallback. No full build or integration performed.
+
+## Fourth checkpoint: execution request and native audit probe
+Owner requested the multi-seed Tectonic comparison on 2026-11-28. Local Java
+21.0.12.1 rerun of exact prior source blobs (including benchmark blob
+8d20dafd20ea3157c30ad02e68ceefaf69b123c7): 31/31 pure checks passed.
+Full-height 42,805,728 vs two-layer 891,786 raw samples; synthetic timings
+989.0 vs 562.8 ms. Neither is a native climate benchmark. NeoForge Maven
+installer fetch failed DNS (curl exit 6); no local NeoForge/Tectonic runtime
+or Gradle cache available. Existing main worldgen command bridge recognizes
+only TMM/vanilla/density/cave/cave-tectonic, not this comparison. Do not run
+one of those unrelated modes as a substitute. No server boot dispatched.
+
+Added audit-only MinecraftBiomeBandAudit.compare(ServerLevel,int,int) under
+src/test. It compares both biome IDs independently over the full padded
+1500-block-radius bounding square, logs full/band/missed quart columns,
+first miss coordinate, generator/source class, seed, query counts and timings.
+No chunk reads or writes. It is a callable test probe, not a registered mod
+or automatically executable native test. New Gradle 9.2.1/ModDev 2.0.148
+NeoForge 21.1.265/Java 21 PR workflow compiles native and test source and
+executes pure-Java checks only; no server boot or package. Remote status
+not yet verified at this checkpoint.
+
+Native acceptance: route through reviewed isolated worldgen launcher, coordinate
+with #746 writer. Use exact pin n4iyW7aB SHA512
+ e07b9cb54f078b7bf74c925c5cebd6643f0b4c210b8f94474e68659b69468ece7d61432f70eafe7abaa1dfa798e4638aad297987c121dc127588c2623b7f7a81,
+MC 1.21.1, NeoForge 21.1.265, Java 21, separate disposable worlds. Suggested
+seeds 424242, 42, 0, -1, 8675309; use actual initial spawn and targeted
+positive controls for each frozen-ocean ID (locate them with native biome
+locator, log coordinates; if neither seen, zero misses is inconclusive).
+Capture exact tool SHA, enabled packs/effective generator, actual seed,
+full/band counts and missed coordinates for each ID. Inspect actual surface
+biome for any missed columns and independently verify near-boundary samples
+in generated chunks to account for real biome filling and height. Zero
+misses across finite seeds is empirical confidence, not a universal proof.
+Keep all-height production-intended verifier unchanged until evidence
+supports a narrower rule. Runtime test runner wiring and actual multi-seed
+execution remain outstanding; source check alone does not satisfy this.
