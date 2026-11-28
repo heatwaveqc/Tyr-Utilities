@@ -1,6 +1,9 @@
 package io.github.heatwaveqc.tmm.worldgen;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
@@ -23,10 +26,14 @@ public final class NativeVanillaBiomeControl {
         var source=MultiNoiseBiomeSource.createFromPreset(
             registries.lookupOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST)
             .getOrThrow(MultiNoiseBiomeSourceParameterLists.OVERWORLD));
+        sample("NATIVE_VANILLA_CONTROL", source, noise, registries.lookupOrThrow(Registries.NOISE));
+    }
+
+    static void sample(String label, BiomeSource source, NoiseGeneratorSettings noise,
+                       HolderGetter<NormalNoise.NoiseParameters> noises) {
         var seen=new HashSet<String>();
         for(long seed:SEEDS) {
-            var sampler=RandomState.create(registries.asGetterLookup(),
-                NoiseGeneratorSettings.OVERWORLD,seed).sampler();
+            var sampler=RandomState.create(noise,noises,seed).sampler();
             int water=noise.seaLevel()-1, low=Math.floorDiv(water-2,4), high=low+1;
             int min=Math.floorDiv(noise.noiseSettings().minY(),4);
             int max=Math.floorDiv(noise.noiseSettings().minY()+noise.noiseSettings().height()-1,4);
@@ -36,7 +43,7 @@ public final class NativeVanillaBiomeControl {
                     h->h.unwrapKey().map(k->k.location().toString().equals(id)).orElse(false),
                     RandomSource.create(seed),true,sampler);
                 if(hit==null) {
-                    System.out.println("NATIVE_VANILLA_CONTROL seed="+seed+" id="+id+" no_target_found");
+                    System.out.println(label+" seed="+seed+" id="+id+" no_target_found");
                     continue;
                 }
                 var p=hit.getFirst();
@@ -63,7 +70,7 @@ public final class NativeVanillaBiomeControl {
                     }
                 }
                 if(fullColumns>0)seen.add(id);
-                System.out.println("NATIVE_VANILLA_CONTROL seed="+seed+" id="+id+
+                System.out.println(label+" seed="+seed+" id="+id+
                     " center="+p.getX()+","+p.getZ()+" sampledColumns="+columns+
                     " full="+fullColumns+" band="+bandColumns+" missed="+missed+
                     " firstMissQuart="+first+" elapsedMs="+(System.nanoTime()-start)/1000000);
