@@ -2,17 +2,17 @@ modLoader="javafml"
 loaderVersion="[1,)"
 license="GPL-3.0-only"
 [[mods]]
-modId="tmm_safe_spawn_audit"
+modId="tmm_safe_spawn"
 version="0.1.0-dev"
-displayName="TMM Safe Spawn Audit Harness"
-description="Development-only identity for NeoForge unit tests. Not a shipping mod."
-[[dependencies.tmm_safe_spawn_audit]]
+displayName="TMM Safe Spawn"
+description="Configurable safe initial Overworld spawn selection. Development candidate, not yet pack-integrated."
+[[dependencies.tmm_safe_spawn]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1]"
 ordering="NONE"
 side="BOTH"
-[[dependencies.tmm_safe_spawn_audit]]
+[[dependencies.tmm_safe_spawn]]
 modId="neoforge"
 type="required"
 versionRange="[21.1.265,21.1.266)"
