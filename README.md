@@ -1,4 +1,4 @@
-# Safe world spawn — #850 (second-pass source foundation)
+# Safe world spawn — #850 (third-pass source foundation)
 
 Default IDs and 1500-block radii match owner-approved design. Candidate grid is
 centered on a caller-supplied vanilla spawn estimate; 256-block spacing,
@@ -69,3 +69,37 @@ final terrain validation may load bounded candidate chunks and must preserve
 verified X/Z. Owner fallback decision still needed if search is exhausted.
 Add config and hook only with appropriate lifecycle, build wiring and tests.
 No runtime registration, new mod pin, integration, assembly or gameplay test.
+
+## Third pass: native locator and water-surface diagnostic
+The seed-preserving MinecraftBiomeOracle.find entry point now uses a native
+MinecraftBiomeLocator followed by full conservative verification. It calls the
+1.21.1 BiomeSource.findBiomeHorizontal overload with a sea-level query,
+16-quart increment, closest=true, deterministic local RandomSource, and
+positive configured IDs grouped by exclusion radius. Hits outside the actual
+horizontal disk do not reject. At most 64 calls, each at most 2000 blocks;
+thereafter the ordinary verifier takes over. A miss never certifies safety.
+See https://mappings.dev/1.21.1/net/minecraft/world/level/biome/BiomeSource.html.
+No world seed changes and no Nature's Compass dependency.
+
+The separate createSeaSurfaceDiagnostic factory evaluates both possible
+vertical quart corners of biome zoom at seaLevel-1 (normally Y=62). It does
+not certify absence at other heights. Full-height verification remains in the
+production-intended search entry point. Vanilla climate definitions distinguish
+biomes by depth as well as other climate coordinates; the actual Tectonic
+and other modded resolver have not yet been proven equivalent across heights.
+See https://minecraft.wiki/w/World_generation and exact Tectonic pin
+https://modrinth.com/datapack/tectonic/version/3.0.28-neoforge-21.1.
+
+Java 21 local test run: 15 + 11 + 5 regression checks passed; local tested
+search blob 5e17daefbf12b6129ff24f7c9e6e56a1f3b1e183, locator-policy test
+04906e8c35c7cdd23db00c66b983d7a17e540b30; other three tested blobs unchanged
+from pass two. Add CandidateLocatorTest.java and SeaBandProbe.java to the
+javac command above, and run their main classes. Synthetic constant-zero
+provider, -Xmx512m, same seed/origin and 1500-block disk: full 96 layers
+42,805,728 raw samples, 960.2 ms; two layers 891,786 raw samples, 681.3 ms.
+Both 444,609 tile probes and 445,893 cached columns. 97.92% fewer raw samples
+(48x), not a measured game speedup. The native locator and native adapter
+remain uncompiled against the game. Next pass: exact version compile and
+actual biome resolver audit, compare narrow/full diagnostic on multiple seeds
+and actual surface biome boundaries, then wire world creation event, config,
+land validation and bounded fallback. No full build or integration performed.
