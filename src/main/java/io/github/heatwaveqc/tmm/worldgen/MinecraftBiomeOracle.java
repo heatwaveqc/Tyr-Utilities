@@ -12,6 +12,17 @@ import net.minecraft.world.level.biome.Climate;
 public final class MinecraftBiomeOracle {
     private MinecraftBiomeOracle() {}
 
+    /** Production-intended search entry point; diagnostic band is never used here. */
+    public static SafeSpawnSearch.Result find(ServerLevel level, SafeSpawnSearch.Point origin,
+            SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns,
+            java.util.function.Predicate<SafeSpawnSearch.Point> cheapLand,
+            java.util.function.Predicate<SafeSpawnSearch.Point> verifiedLand) {
+        var oracle = create(level, settings, maxSamples, maxColumns);
+        var locator = new MinecraftBiomeLocator(level, settings);
+        return SafeSpawnSearch.find(origin, level.getSeed(), settings, oracle,
+            cheapLand, verifiedLand, locator);
+    }
+
     public static NoiseColumnOracle create(ServerLevel level, SafeSpawnSearch.Settings settings,
                                            long maxSamples, int maxColumns) {
         return createForHeightRange(level, settings, maxSamples, maxColumns,
