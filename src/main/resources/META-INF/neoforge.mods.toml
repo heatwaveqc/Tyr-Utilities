@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="GPL-3.0-only"
+[[mods]]
+modId="tmm_safe_spawn_audit"
+version="0.1.0-dev"
+displayName="TMM Safe Spawn Audit Harness"
+description="Development-only identity for NeoForge unit tests. Not a shipping mod."
+[[dependencies.tmm_safe_spawn_audit]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.tmm_safe_spawn_audit]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.265,21.1.266)"
+ordering="NONE"
+side="BOTH"
