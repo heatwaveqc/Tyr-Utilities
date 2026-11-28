@@ -7,17 +7,38 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 
 /** Minecraft 1.21.1 Mojang-mapped adapter; no chunk or block access. */
 public final class MinecraftBiomeOracle {
     private MinecraftBiomeOracle() {}
 
-    /** Production-intended search entry point; diagnostic band is never used here. */
+    /** Backward-compatible full-height entry point. */
     public static SafeSpawnSearch.Result find(ServerLevel level, SafeSpawnSearch.Point origin,
             SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns,
             java.util.function.Predicate<SafeSpawnSearch.Point> cheapLand,
             java.util.function.Predicate<SafeSpawnSearch.Point> verifiedLand) {
-        var oracle = create(level, settings, maxSamples, maxColumns);
+        return find(level, origin, settings, maxSamples, maxColumns, false, cheapLand, verifiedLand);
+    }
+
+    public static boolean optimizedMode(ServerLevel level, SafeSpawnSearch.Settings settings,
+                                         boolean requested) {
+        var generator=level.getChunkSource().getGenerator();
+        boolean compatible=generator instanceof NoiseBasedChunkGenerator
+            && generator.getBiomeSource() instanceof MultiNoiseBiomeSource
+            && generator.getSeaLevel()==63
+            && level.getMinBuildHeight()==-64 && level.getMaxBuildHeight()==320;
+        return SafeSpawnPolicy.useOceanBand(settings.exclusions(),requested,compatible);
+    }
+
+    public static SafeSpawnSearch.Result find(ServerLevel level, SafeSpawnSearch.Point origin,
+            SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns, boolean optimized,
+            java.util.function.Predicate<SafeSpawnSearch.Point> cheapLand,
+            java.util.function.Predicate<SafeSpawnSearch.Point> verifiedLand) {
+        var oracle = optimizedMode(level,settings,optimized)
+            ? createSeaSurfaceDiagnostic(level,settings,maxSamples,maxColumns)
+            : create(level, settings, maxSamples, maxColumns);
         var locator = new MinecraftBiomeLocator(level, settings);
         return SafeSpawnSearch.find(origin, level.getSeed(), settings, oracle,
             cheapLand, verifiedLand, locator);
@@ -30,9 +51,9 @@ public final class MinecraftBiomeOracle {
     }
 
     /**
-     * Experimental measurement only: effective biome at the water surface
+     * Effective biome at the water surface
      * (sea level - 1), allowing every vertical corner of biome zoom.
-     * Not a proof about other heights, and must not certify production spawn.
+     * Restricted to approved ocean-only mode in find(); not a proof about other heights.
      */
     public static NoiseColumnOracle createSeaSurfaceDiagnostic(ServerLevel level,
             SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns) {
