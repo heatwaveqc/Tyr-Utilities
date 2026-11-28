@@ -34,7 +34,9 @@ public final class SafeSpawnHandler {
             LOG.info("TMM safe spawn: unsupported generator {}; leaving native spawn selection",generator.getClass().getName());
             return;
         }
-        var settings=SafeSpawnConfig.settings();
+        SafeSpawnSearch.Settings settings;
+        try { settings=SafeSpawnConfig.settings(); }
+        catch(IllegalArgumentException invalid) { fallback(invalid.getMessage()); return; }
         if(settings.exclusions().values().stream().noneMatch(r->r>0)) return;
         for(var entry:settings.exclusions().entrySet()) {
             if(entry.getValue()>0 && !level.registryAccess().registryOrThrow(Registries.BIOME)
@@ -61,6 +63,9 @@ public final class SafeSpawnHandler {
                         throw new SafeSpawnSearch.OracleBudgetExceeded("terrain candidate limit");
                     BlockPos pos=validateLand(level,p);
                     if(pos==null || !insideBorder(level,event.getSettings(),p)) return false;
+                    // Guard the actual generated starting biome as well as the noise scan.
+                    var biome=level.getBiome(pos).unwrapKey();
+                    if(biome.isEmpty() || settings.exclusions().getOrDefault(biome.get().location().toString(),0)>0) return false;
                     accepted[0]=pos;
                     return true;
                 });
@@ -85,6 +90,7 @@ public final class SafeSpawnHandler {
         }
         LOG.info("TMM safe spawn selected {} from origin {}; seed preserved; probes={}, terrain checks={}, elapsedMs={}",
             pos,origin,result.probes(),tested.get(),(System.nanoTime()-start)/1000000);
+        LOG.info("TMM safe spawn verification mode={}",MinecraftBiomeOracle.optimizedMode(level,settings,SafeSpawnConfig.OPTIMIZED_OCEANS.get())?"frozen-ocean water-surface":"full-height");
     }
 
     private static void fallback(String reason) {
