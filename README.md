@@ -1,4 +1,4 @@
-# Safe world spawn — #850 (third-pass source foundation)
+# Safe world spawn — #850 (initial spawn implementation draft)
 
 Default IDs and 1500-block radii match owner-approved design. Candidate grid is
 centered on a caller-supplied vanilla spawn estimate; 256-block spacing,
@@ -140,3 +140,68 @@ misses across finite seeds is empirical confidence, not a universal proof.
 Keep all-height production-intended verifier unchanged until evidence
 supports a narrower rule. Runtime test runner wiring and actual multi-seed
 execution remain outstanding; source check alone does not satisfy this.
+
+## Sixth checkpoint: initial world creation implementation
+The prior sections document historical checkpoints. Native compile and native
+registry controls passed at 2cfe1da56a66ef753ab2922b8b0f6b359efa62a9,
+CI 46175531785: 34,820 sampled column observations across vanilla and pinned
+Tectonic/Lithostitched; 3,328 positive biome detections, zero observed misses.
+The new module identity is tmm_safe_spawn (0.1.0-dev), still not pack-selected.
+NeoForge LevelEvent.CreateSpawnPosition is posted before native initial spawn
+selection; it fires before initialization and cancellation also skips the
+native bonus chest. We listen at LOWEST, respect an already canceled event,
+apply only to an uninitialized Overworld using NoiseBasedChunkGenerator, and
+explicitly retain the native bonus chest configured feature if requested.
+Flat/custom generators and debug worlds keep their native start; debug bypasses
+the hook in vanilla. Existing initialized worlds and personal respawn/gamerules
+are not changed. Original seed is preserved.
+
+The per-world SERVER configuration tmm-safe-spawn-server.toml contains:
+```toml
+enabled = true
+exclusions = ["minecraft:frozen_ocean=1500", "minecraft:deep_frozen_ocean=1500"]
+searchRadius = 10000
+candidateStep = 256
+maxTileProbes = 8000000
+maxNoiseSamples = 60000000
+maxCachedColumns = 700000
+maxTerrainCandidates = 32
+optimizedFrozenOceans = true
+strict = false
+```
+Zero or an empty list disables the corresponding exclusion/search; malformed
+or duplicate IDs and missing registered biomes cannot be certified. The
+sea-surface mode requires only positive frozen/deep-frozen IDs, a multi-noise
+noise-based generator, sea level 63, build range -64..319. Mixed/custom
+exclusions use the full-height mode. Shape check is not a guarantee of
+compatibility with every modded biome resolver; prior tests are sampled.
+The initial climate spawn chunk midpoint is the origin. No chunk access in
+native locator or noise scan; base height rejects water/low terrain before
+dense verification. Final exact X/Z candidate must be in current and saved
+border, dry sturdy nonhazardous ground with two air blocks, known allowed
+actual generated starting biome, and within build height. Generate only
+candidate terrain after the exclusion scan. Native player spawn scatter is
+unchanged; the guarantee target is the shared world spawn, not every possible
+player spawn offset. No persistent tick handler or world seed rewriting.
+
+**Provisional exhaustion policy requiring owner review:** strict=false leaves
+vanilla spawn selection uncanceled and logs an explicit ERROR NOT CERTIFIED;
+strict=true aborts initial world creation. Neither outcome claims a safe
+spawn. This avoids corrupting/stranding a newly created world by default, but
+means the exclusion is not unconditional if search resources are exhausted.
+The module does not yet belong to integration manifests or the pack lock.
+
+### Remaining validation
+- A: exact native compile and pure policy checks; repeat vanilla and pinned
+  registry controls. This does not invoke the world event.
+- B/C: explicitly authorized isolated runtime candidate using a reviewed
+  runner, ensure fresh vs initialized world behavior, exact recorded spawn,
+  seed preservation, bonus chest enabled/disabled, other mod cancellation,
+  flat/debug behavior, saved border, forced budget exhaustion and strict
+  behavior. Audit generated surface biome boundaries independently, dense
+  quart checks (not 64-block sampling), positive controls for both IDs,
+  startup timing and terrain chunk count. Test actual player placement
+  and multiplayer. Do not call the full pack validated by registry tests.
+- Module CI source readiness and designated integration writer review;
+  preserve first-party manifest ownership and exact archive/pack provenance.
+  No integration or server build authorized by the present coding request.
