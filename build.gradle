@@ -1,0 +1,22 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge { version = '21.1.265' }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Only compile and isolated Java mains; no game bootstrap, runServer or packaging.
+def checks = ['SafeSpawnSearchTest', 'NoiseColumnOracleTest', 'CandidateLocatorTest', 'SeaBandProbe']
+tasks.register('offlineChecks') {
+    dependsOn tasks.named('testClasses')
+    doLast {
+        checks.each { name ->
+            javaexec {
+                classpath = sourceSets.test.runtimeClasspath
+                mainClass = "io.github.heatwaveqc.tmm.worldgen.${name}"
+                maxHeapSize = '512m'
+            }
+        }
+    }
+}
