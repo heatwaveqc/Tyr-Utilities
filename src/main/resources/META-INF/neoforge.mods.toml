@@ -18,3 +18,6 @@ type="required"
 versionRange="[21.1.265,21.1.266)"
 ordering="NONE"
 side="BOTH"
+
+[[mixins]]
+config="tmm_worldgen.mixins.json"

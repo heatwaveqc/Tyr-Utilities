@@ -123,3 +123,16 @@ disposable worlds. Do not apply test config changes to a player's live world.
 Report source and actual gameplay acceptance separately. In-world hook
 execution, boundary validation, compatibility with the complete pack,
 performance, and fallback behavior remain runtime obligations.
+
+## Infinity Cave / Tectonic compatibility (#864)
+
+Restores native Infinity Cave fluid picker only for exact infinity_cave:overworld
+noise holder with minY=-128, after Tectonic's constructor injection. Runtime
+provider versions must match Infinity Cave 0.7, Tectonic 3.0.28 and Lithostitched
+1.8.1; no new required dependency, upstream JAR modification, audit accessor or
+terrain router change. Unverified versions skip with a diagnostic. Re-review
+when updating pins. Fresh chunks only; no conversion of existing flooded terrain.
+C1 audit run 46222062431: 245768 deep air and 1435 lava, all six gates passed.
+Production native test checks transformed picker with exact pins, no server boot.
+C3 and Tectonic-only matched surface control remain separate QA obligations.
+See #837 and #864. Integrate the same tmm_safe_spawn module, not the audit JAR.
