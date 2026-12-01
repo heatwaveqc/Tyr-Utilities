@@ -1,4 +1,5 @@
 name: Module release
+run-name: Tyr release ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }} ${{ inputs.source_sha || '' }} ${{ inputs.bridge_request || '' }}
 on:
   pull_request:
     branches: [main]
@@ -22,6 +23,10 @@ on:
         description: Successful exact main module CI run ID (required for stage)
         type: string
         default: ''
+      bridge_request:
+        description: Validated owner-comment receipt ID (blank for manual dispatch)
+        type: string
+        default: ''
       tag:
         description: Published v-prefixed version tag (manual verify)
         type: string
@@ -31,17 +36,21 @@ on:
 permissions:
   contents: read
   actions: read
+  issues: read
 jobs:
   release:
     permissions:
       contents: write
       actions: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@c7f9dbc7597d2d3c32ee85e3f33ab2030fbe46ae
+      issues: read
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@0b5f0c30f6b09bb52c3bb7646b3d55e09d67b182
     with:
       mode: ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }}
       gradle_version: '9.2.1'
       mod_id: tmm_safe_spawn
       ci_pin: a7d47e9fabad6511c7e1958d24a6c1c1f7a18d22
+      bridge_request: ${{ inputs.bridge_request || '' }}
+      console_issue: '8'
       version: ${{ inputs.version || '' }}
       source_sha: ${{ inputs.source_sha || '' }}
       ci_run_id: ${{ inputs.ci_run_id || '' }}
