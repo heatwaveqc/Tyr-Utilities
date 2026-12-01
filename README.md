@@ -1,5 +1,7 @@
 # TMM Safe Spawn — #850 / #851
 
+**Standalone source:** imported in [PR #3](https://github.com/heatwaveqc/Tyr-Utilities/pull/3); pack instructions below describe historical donor integration. Run `gradle --no-daemon check jar` with Java 21 / Gradle 9.2.1. No installed cutover or release implied.
+
 First-party initial Overworld spawn selection for the next authorized TMM
 test candidate. Minecraft 1.21.1, NeoForge 21.1.265, Java 21, ModDevGradle
 2.0.148. Preserves the original seed, world-generation distribution, existing
