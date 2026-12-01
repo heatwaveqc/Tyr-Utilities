@@ -1,2 +1,2 @@
-pluginManagement { repositories { gradlePluginPortal() } }
+pluginManagement { repositories { gradlePluginPortal(); mavenCentral() } }
 rootProject.name = 'tmm-worldgen-source-check'
