@@ -1,0 +1,49 @@
+name: Module release
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Rehearse, stage approved draft, or verify published version
+        type: choice
+        options: [rehearse, stage, verify]
+        default: rehearse
+      version:
+        description: Exact committed SemVer (required for stage)
+        type: string
+        default: ''
+      source_sha:
+        description: Exact current main SHA (required for stage)
+        type: string
+        default: ''
+      ci_run_id:
+        description: Successful exact main module CI run ID (required for stage)
+        type: string
+        default: ''
+      tag:
+        description: Published v-prefixed version tag (manual verify)
+        type: string
+        default: ''
+  release:
+    types: [published]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  release:
+    permissions:
+      contents: write
+      actions: read
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@c7f9dbc7597d2d3c32ee85e3f33ab2030fbe46ae
+    with:
+      mode: ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }}
+      gradle_version: '9.2.1'
+      mod_id: tmm_safe_spawn
+      ci_pin: a7d47e9fabad6511c7e1958d24a6c1c1f7a18d22
+      version: ${{ inputs.version || '' }}
+      source_sha: ${{ inputs.source_sha || '' }}
+      ci_run_id: ${{ inputs.ci_run_id || '' }}
+      tag: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag || '' }}
+      release_id: ${{ github.event_name == 'release' && format('{0}', github.event.release.id) || '' }}
