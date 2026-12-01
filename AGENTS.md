@@ -15,6 +15,6 @@ Before mutations retrieve shared AGENTS.md and applicable routes at the exact pi
 - Branches: main only permanent initially; temporary issue-linked PR branches from main. No force pushes or unapproved retirement.
 - Checks: documentation review at bootstrap; establish scoped compilation and unit tests after import. Use exact candidate evidence; no readiness claims before verification.
 - Build/runtime/release: routine module CI under shared policy; no full pack assembly, game launch, publishing or consumer cutover without applicable explicit approval. No secrets in source. Immutable reviewed artifacts for consumers.
-- Integration operations: no queue or scheduled agent installed yet; use bounded manual review per pinned integration-manager role until repository-native evidence tooling is adopted. No new automation authorized.
+- Integration operations: no queue or scheduled agent installed yet; use bounded manual review per pinned integration-manager role until repository-native evidence tooling is adopted. Owner-authorized one-time source import tracked in #2; no other new automation authorized.
 - Initial target: Minecraft 1.21.1, NeoForge, Java 21; verify exact loader/mappings/provider pins from donor.
 
