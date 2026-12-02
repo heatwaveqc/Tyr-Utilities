@@ -21,3 +21,8 @@ side="BOTH"
 
 [[mixins]]
 config="tmm_worldgen.mixins.json"
+
+[[mixins]]
+config="tyr_utilities_flasks.mixins.json"
+[[mixins]]
+config="tyr_utilities_qshop.mixins.json"
