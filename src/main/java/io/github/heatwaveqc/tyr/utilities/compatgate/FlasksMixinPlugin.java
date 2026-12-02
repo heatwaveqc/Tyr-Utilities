@@ -1,4 +1,4 @@
-package io.github.heatwaveqc.tyr.utilities.mixin;
+package io.github.heatwaveqc.tyr.utilities.compatgate;
 import java.util.Map;
 public final class FlasksMixinPlugin extends ExactProviderMixinPlugin {
     @Override protected Map<String,Map<String,String>> requirements() {

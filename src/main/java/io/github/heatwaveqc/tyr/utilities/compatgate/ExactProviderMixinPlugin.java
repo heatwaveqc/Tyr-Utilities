@@ -1,4 +1,4 @@
-package io.github.heatwaveqc.tyr.utilities.mixin;
+package io.github.heatwaveqc.tyr.utilities.compatgate;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

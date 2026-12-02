@@ -15,5 +15,5 @@
   "injectors": {
     "defaultRequire": 1
   },
-  "plugin": "io.github.heatwaveqc.tyr.utilities.mixin.StorageMixinPlugin"
+  "plugin": "io.github.heatwaveqc.tyr.utilities.compatgate.StorageMixinPlugin"
 }

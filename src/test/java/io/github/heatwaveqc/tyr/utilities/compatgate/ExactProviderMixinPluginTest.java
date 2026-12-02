@@ -1,4 +1,4 @@
-package io.github.heatwaveqc.tyr.utilities.mixin;
+package io.github.heatwaveqc.tyr.utilities.compatgate;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

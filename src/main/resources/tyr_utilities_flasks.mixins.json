@@ -10,5 +10,5 @@
   "injectors": {
     "defaultRequire": 1
   },
-  "plugin": "io.github.heatwaveqc.tyr.utilities.mixin.FlasksMixinPlugin"
+  "plugin": "io.github.heatwaveqc.tyr.utilities.compatgate.FlasksMixinPlugin"
 }
