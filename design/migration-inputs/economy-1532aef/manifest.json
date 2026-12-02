@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "source": "heatwaveqc/Tyr-Economy",
+  "commit": "1532aef22968d7364503c6c1928b0b07f23c811b",
+  "tree": "397b29e773b5d2458de803ffc8ddd6f3c93d97ef",
+  "owner_ledger": "https://github.com/heatwaveqc/Tyr-Economy/issues/4",
+  "destination_issue": "https://github.com/heatwaveqc/Tyr-Utilities/issues/9",
+  "activation": "none; non-executable migration inputs",
+  "files": [
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/ApotheosisCharmPotionBridge.java",
+      "blob": "bceb8c35a3cbd8780ccf83f8a7fbd3f1f37e69e0",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/ApotheosisCharmPotionBridge.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/CaptureInstancePolicy.java",
+      "blob": "e7c7ff4b54319974a9a10e08591092f0a5c80afa",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/CaptureInstancePolicy.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/CharmPotionEligibility.java",
+      "blob": "e217fa2e9e0f68007586c27c87803a0f2b80764f",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/CharmPotionEligibility.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/CharmRepairEligibility.java",
+      "blob": "40b87caccb8b3820a9f10b22074c41c8979e51e1",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/CharmRepairEligibility.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/EvilCraftReplicationPolicy.java",
+      "blob": "86fdf7b237f2d386cb67c9e137b83efc7b134fb7",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/EvilCraftReplicationPolicy.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/NeoFlaskDoseGuard.java",
+      "blob": "21865b5a3bd93bdd2c27dd31b6f3bd45dd60d2bb",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/NeoFlaskDoseGuard.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/ProjectECharmRepairPolicy.java",
+      "blob": "004ed7064990c6dd142c5da8b0fb6fc076897453",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/ProjectECharmRepairPolicy.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/compat/GoetySoulAbsorberCapability.java",
+      "blob": "63bd15e4fba17d600ea66c3a32fa2a817582570a",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/compat/GoetySoulAbsorberCapability.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/compat/SingleItemInsertion.java",
+      "blob": "ee2ee253ffa04ef99fea44e8b2e4cdbd32bf2894",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/compat/SingleItemInsertion.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ApotheosisPotionCharmEligibilityMixin.java",
+      "blob": "a0584600b0d0f7e6f94869023fd77a740950953b",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ApotheosisPotionCharmEligibilityMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ApotheosisPotionCharmRecipeMixin.java",
+      "blob": "12d85ffc95ffb9795e066e68a5eb151bf08bc0e9",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ApotheosisPotionCharmRecipeMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EvilCraftRandomSpiritMixin.java",
+      "blob": "fc0e2b30051d9090b10963941b5aa87b686d4ffe",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EvilCraftRandomSpiritMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EvilCraftSpiritFurnaceMixin.java",
+      "blob": "2e67b1e6b992b963bc3e5add330568c5953b5a42",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EvilCraftSpiritFurnaceMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EvilCraftSpiritReanimatorMixin.java",
+      "blob": "278bf689f338eda8ca9c709569efc5869d543906",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EvilCraftSpiritReanimatorMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EvilCraftVengeanceSpiritMixin.java",
+      "blob": "6daca8ca0cbf26a0963347d3876c9e8c34a7afb6",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EvilCraftVengeanceSpiritMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/IronsAlchemistFlaskSafetyMixin.java",
+      "blob": "fc3af9da4ab2f230952bd462654233c81f8f0cc4",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/IronsAlchemistFlaskSafetyMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/OccultismPartnerFlaskSafetyMixin.java",
+      "blob": "fbeb1ed5111ef6be695fa01e3954144a73e230eb",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/OccultismPartnerFlaskSafetyMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageBotaniaBackedInventoryMixin.java",
+      "blob": "e743c57e888e5b39fbf399bd855a8bb1c2b46267",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageBotaniaBackedInventoryMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageBundleInsertionMixin.java",
+      "blob": "c6aaf081902778e865ab8ff3633189d9e85d5586",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageBundleInsertionMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageMalumPouchMixin.java",
+      "blob": "7737c58530c916e0f36cee4785d87eeb6c695a9d",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageMalumPouchMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageMiniHandbagMenuMixin.java",
+      "blob": "e408846326820e9a5c0e5d5ea65abf839c625bb4",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageMiniHandbagMenuMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageOccultismSatchelMixin.java",
+      "blob": "66a095a2e7fbab8fbe86983972a6fb76c7c7e61e",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageOccultismSatchelMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageShulkerHopperMixin.java",
+      "blob": "a19a30589b44f89c56206701d0b86f2c6874667f",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageShulkerHopperMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageShulkerSlotMixin.java",
+      "blob": "59ad96f3c4c0f7dc2847ac8494bd729db8834815",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/PortableStorageShulkerSlotMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/QShopRegistryCodecMixin.java",
+      "blob": "ac093e31f33f30c44cb00a6106c0766a0cfbabdb",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/QShopRegistryCodecMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ReliquaryCaptureMixin.java",
+      "blob": "c7c9fb965ca3c532307e29b3ccdcfa9c05a6f23a",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ReliquaryCaptureMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ReliquaryFragmentEggMixin.java",
+      "blob": "a23a7855543ab2f89cd66c1bef0202e7482072bb",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/ReliquaryFragmentEggMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/RepairTalismanCharmMixin.java",
+      "blob": "891cf9cb08e53a8e2b5c59fd755303d94a728b4e",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/RepairTalismanCharmMixin.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/shop/ShopRegistryAccess.java",
+      "blob": "b020ea502b664edf9d3f78c43e90b43ad5608d00",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/shop/ShopRegistryAccess.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/storage/PortableStorageSafety.java",
+      "blob": "e57a20acb5ba420e73f67a8e1af30089b574e7d6",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/storage/PortableStorageSafety.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/storage/StorageNestingPolicy.java",
+      "blob": "582244abe0409269a095f2c86c68fd63cd756798",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/storage/StorageNestingPolicy.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/test/java/io/github/heatwaveqc/tmm/economy/CharmPotionEligibilityTest.java",
+      "blob": "f9d7ff32434a3aa48ee1ddbc668ca467252466c5",
+      "target": "design/migration-inputs/economy-1532aef/src/test/java/io/github/heatwaveqc/tmm/economy/CharmPotionEligibilityTest.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/test/java/io/github/heatwaveqc/tmm/economy/NeoFlaskDoseGuardTest.java",
+      "blob": "101db110a3677100d6f040c8849d6547422eb356",
+      "target": "design/migration-inputs/economy-1532aef/src/test/java/io/github/heatwaveqc/tmm/economy/NeoFlaskDoseGuardTest.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/test/java/io/github/heatwaveqc/tmm/economy/ProjectECharmRepairPolicyTest.java",
+      "blob": "7e600fb6686d8324fe8a65415d19a711c98c63fa",
+      "target": "design/migration-inputs/economy-1532aef/src/test/java/io/github/heatwaveqc/tmm/economy/ProjectECharmRepairPolicyTest.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/test/java/io/github/heatwaveqc/tmm/economy/compat/SingleItemInsertionTest.java",
+      "blob": "4ba7cfd34c85be6c646b731dac1d7e2a126d19f8",
+      "target": "design/migration-inputs/economy-1532aef/src/test/java/io/github/heatwaveqc/tmm/economy/compat/SingleItemInsertionTest.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/test/java/io/github/heatwaveqc/tmm/economy/storage/StorageNestingPolicyTest.java",
+      "blob": "c048106489ef6dd4df0b4952d97c7c9e312584e7",
+      "target": "design/migration-inputs/economy-1532aef/src/test/java/io/github/heatwaveqc/tmm/economy/storage/StorageNestingPolicyTest.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/test/java/io/github/heatwaveqc/tmm/economy/storage/StorageSafetyResourceTest.java",
+      "blob": "aa814acaba4934b5723d14fe856daaad9d5455eb",
+      "target": "design/migration-inputs/economy-1532aef/src/test/java/io/github/heatwaveqc/tmm/economy/storage/StorageSafetyResourceTest.java",
+      "disposition": "transfer"
+    },
+    {
+      "path": "tools/audit_evilcraft_replication.py",
+      "blob": "c44f5c2863fd2e68cdb3383e3f586942c2229772",
+      "target": "design/migration-inputs/economy-1532aef/tools/audit_evilcraft_replication.py",
+      "disposition": "transfer"
+    },
+    {
+      "path": "tools/audit_multidose_flask_consumers.py",
+      "blob": "803516b91ca0799ad82c31b720f4f344c85f576e",
+      "target": "design/migration-inputs/economy-1532aef/tools/audit_multidose_flask_consumers.py",
+      "disposition": "transfer"
+    },
+    {
+      "path": "tools/audit_portable_storage.py",
+      "blob": "272b3fdfdbc23abe1d946737eba26aec96565ab0",
+      "target": "design/migration-inputs/economy-1532aef/tools/audit_portable_storage.py",
+      "disposition": "transfer"
+    },
+    {
+      "path": "tools/audit_portable_storage_abi.py",
+      "blob": "68b40eaf127f12ae3f129b7d68e99c45b5c7fa5f",
+      "target": "design/migration-inputs/economy-1532aef/tools/audit_portable_storage_abi.py",
+      "disposition": "transfer"
+    },
+    {
+      "path": "tools/audit_potion_charm_recipe.py",
+      "blob": "05661e47b819ccdee05fefac7f467b61cbe415b2",
+      "target": "design/migration-inputs/economy-1532aef/tools/audit_potion_charm_recipe.py",
+      "disposition": "transfer"
+    },
+    {
+      "path": "tools/audit_repair_talisman_charm.py",
+      "blob": "ba0d191b47acd0316d6dbab04c77ab34129e82df",
+      "target": "design/migration-inputs/economy-1532aef/tools/audit_repair_talisman_charm.py",
+      "disposition": "transfer"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/EconomyMod.java",
+      "blob": "0c4f13fa631063adc4b397319c62bef2d64802ee",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/EconomyMod.java",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EconomyEnchantingMixinPlugin.java",
+      "blob": "d6838938b28405b9e7351c8447418601c4e58c68",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/mixin/EconomyEnchantingMixinPlugin.java",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/java/io/github/heatwaveqc/tmm/economy/CapturingPolicy.java",
+      "blob": "2b9f35fc261c271710a272dce0cee5e2c087642f",
+      "target": "design/migration-inputs/economy-1532aef/src/main/java/io/github/heatwaveqc/tmm/economy/CapturingPolicy.java",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/resources/tmm_economy.mixins.json",
+      "blob": "160e5586b8b1c6699d5977b9c41ce169ac006c83",
+      "target": "design/migration-inputs/economy-1532aef/src/main/resources/tmm_economy.mixins.json",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/resources/assets/tmm_economy/lang/en_us.json",
+      "blob": "973c43c2c6ef7b6cfd3dd097145f8f7b111cb6e5",
+      "target": "design/migration-inputs/economy-1532aef/src/main/resources/assets/tmm_economy/lang/en_us.json",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/resources/META-INF/neoforge.mods.toml",
+      "blob": "daa794f0d08676e1314de419e0094364d4119898",
+      "target": "design/migration-inputs/economy-1532aef/src/main/resources/META-INF/neoforge.mods.toml",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/resources/data/tmm/tags/item/non_nestable_embedded_containers.json",
+      "blob": "501f97273e54354eb3c33f6712189c8c55ac768b",
+      "target": "design/migration-inputs/economy-1532aef/src/main/resources/data/tmm/tags/item/non_nestable_embedded_containers.json",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/resources/data/tmm/tags/item/reference_backed_storage.json",
+      "blob": "1d6ae4eacc67c65d556679503564ec6be5df774b",
+      "target": "design/migration-inputs/economy-1532aef/src/main/resources/data/tmm/tags/item/reference_backed_storage.json",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/resources/data/ars_elemental/tags/item/blacklist_bag_item.json",
+      "blob": "4b0859bf2b4ffb72ee36e7f15ee5327fc8e382e9",
+      "target": "design/migration-inputs/economy-1532aef/src/main/resources/data/ars_elemental/tags/item/blacklist_bag_item.json",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/resources/data/tmm/tags/entity_type/replication_blacklist.json",
+      "blob": "0868fb683f7fcba790002d857e2cee57e8fdc36a",
+      "target": "design/migration-inputs/economy-1532aef/src/main/resources/data/tmm/tags/entity_type/replication_blacklist.json",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/resources/data/tmm/tags/entity_type/capture_blacklist.json",
+      "blob": "6138c7973ed2359584be2d19d4962f951f71bfcf",
+      "target": "design/migration-inputs/economy-1532aef/src/main/resources/data/tmm/tags/entity_type/capture_blacklist.json",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "src/main/resources/data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json",
+      "blob": "d5f8c9d72863771ebc14ee921ee1a6d9ed808e77",
+      "target": "design/migration-inputs/economy-1532aef/src/main/resources/data/apothic_spawners/tags/entity_type/blacklisted_from_spawners.json",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "CAPTURE-INTEGRATION.md",
+      "blob": "293240a043a55879e25e05ce1f14ddec4e2c56cb",
+      "target": "design/migration-inputs/economy-1532aef/CAPTURE-INTEGRATION.md",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "PORTABLE-STORAGE-SAFETY.md",
+      "blob": "e88e5a92cfe7b6be81b914497fafe24480310901",
+      "target": "design/migration-inputs/economy-1532aef/PORTABLE-STORAGE-SAFETY.md",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "design/EVILCRAFT-REPLICATION-380.md",
+      "blob": "826025d2963ce40f84927e44cd5608523863b31d",
+      "target": "design/migration-inputs/economy-1532aef/design/EVILCRAFT-REPLICATION-380.md",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "b6266ded4f7fa777f510d8c9743f0cfdef106238",
+      "target": "design/migration-inputs/economy-1532aef/LICENSE",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "blob": "51da61b7ebe143188ff11408e14308efd9dad8be",
+      "target": "design/migration-inputs/economy-1532aef/THIRD_PARTY_NOTICES.md",
+      "disposition": "reference-only mixed boundary/config/history/license"
+    }
+  ]
+}
