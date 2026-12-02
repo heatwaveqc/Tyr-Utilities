@@ -26,3 +26,6 @@ config="tmm_worldgen.mixins.json"
 config="tyr_utilities_flasks.mixins.json"
 [[mixins]]
 config="tyr_utilities_qshop.mixins.json"
+
+[[mixins]]
+config="tyr_utilities_storage.mixins.json"
