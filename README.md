@@ -1,4 +1,27 @@
-# TMM Safe Spawn — #850 / #851
+# Tyr Utilities
+
+Native mod ID remains `tmm_safe_spawn` for compatibility. Minecraft 1.21.1 / NeoForge 21.1.265 / Java 21. The original Safe Spawn and Infinity Cave controls remain supported. For source verification use Java 21, Gradle 9.2.1, Python 3.11+ (override `-PpythonCommand=...` if needed), curl and `javap` on PATH; run `gradle --no-daemon check jar`. The exact external compile/audit artifacts are hash-verified against `providers/compatibility-lock.json`, never packaged or required at runtime.
+
+## Optional compatibility configuration
+
+All eight additional features default to false in `tyr-utilities-compatibility.toml` (common config); align client and server settings and restart after changes. Enable only after reviewing the exact provider versions and removing the equivalent legacy Economy hooks in a coordinated consumer cutover. The mixin gates require the reviewed native loader versions; the source ABI audit checks those versions against the locked JARs. No claim of provider-present gameplay acceptance. 
+
+| Switch | Behavior |
+|---|---|
+| `storageSafety` | Destination-scoped anti-nesting guards; consumer supplies legacy TMM classification tags and Ars Elemental data override if needed. |
+| `flaskProtection` | Protects multi-use Neo Vitae flasks from single-bottle Iron's and Occultism consumers. |
+| `qshopRegistryCodec` | QShop live server registry access. |
+| `goetySoulAbsorber` | Insertion-only native capability. |
+| `charmRecipe` | Lossless registered single-effect potion charm crafting and discovery. |
+| `charmRepair` | Valid damaged charm exception for ProjectE Repair Talisman. |
+| `evilcraftCapture` | Native spirit consumer protection using consumer-supplied `tmm:replication_blacklist`; missing tag fails closed. |
+| `reliquaryCapture` | Native Apothic Spawners blacklist/Neo Vitae Foreman discriminator. |
+
+Original donor files and exact provenance remain under `design/migration-inputs/economy-1532aef/`. No pack-specific tag lists, economy implementation or Library dependency are shipped in this port. Release and consumer QA remain separate.
+
+---
+
+## Historical TMM Safe Spawn — #850 / #851
 
 **Standalone source:** imported in [PR #3](https://github.com/heatwaveqc/Tyr-Utilities/pull/3); pack instructions below describe historical donor integration. Run `gradle --no-daemon check jar` with Java 21 / Gradle 9.2.1. No installed cutover or release implied.
 

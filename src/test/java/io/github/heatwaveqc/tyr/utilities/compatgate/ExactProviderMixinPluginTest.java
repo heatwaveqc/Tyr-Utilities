@@ -19,4 +19,20 @@ class ExactProviderMixinPluginTest {
         assertFalse(extension.shouldApplyMixin("example.Target", "example.UnknownMixin"));
         assertTrue(new FlasksMixinPlugin().requirements().containsKey("IronsAlchemistFlaskSafetyMixin"));
     }
+    @Test void allDeclaredFeatureGatesRejectMissingOrDifferentVersions() {
+        for (var plugin : java.util.List.of(new FlasksMixinPlugin(), new QshopMixinPlugin(),
+                new StorageMixinPlugin(), new CharmsMixinPlugin(), new CaptureMixinPlugin())) {
+            for (var required : plugin.requirements().values()) {
+                assertTrue(ExactProviderMixinPlugin.supports(required, required));
+                for (String id : required.keySet()) {
+                    var missing = new java.util.HashMap<>(required);
+                    missing.remove(id);
+                    assertFalse(ExactProviderMixinPlugin.supports(required, missing));
+                    var wrong = new java.util.HashMap<>(required);
+                    wrong.put(id, "unreviewed-version");
+                    assertFalse(ExactProviderMixinPlugin.supports(required, wrong));
+                }
+            }
+        }
+    }
 }
