@@ -60,36 +60,29 @@ tasks.named('processResources', ProcessResources) {
 tasks.named('jar', Jar) { from('LICENSE', 'THIRD_PARTY_NOTICES.md') }
 tasks.named('check') { dependsOn tasks.named('offlineChecks') }
 
-// Optional exact provider compile input; never included in the JAR or test runtime.
-def goetyJar = layout.buildDirectory.file('verified-compile-providers/goety-3.2.3.jar')
-def fetchGoety = tasks.register('verifyGoetyCompileProvider') {
-    outputs.file(goetyJar)
+// Exact external artifacts are verified before compilation. No runtime provider
+// dependency is added, and no provider bytecode is packaged.
+def providerLock = file('providers/compatibility-lock.json')
+def providerPins = new groovy.json.JsonSlurper().parse(providerLock).providers
+def verifiedProviderDir = layout.buildDirectory.dir('verified-compile-providers')
+def python = providers.gradleProperty('pythonCommand').orElse(org.gradle.internal.os.OperatingSystem.current().isWindows() ? 'python' : 'python3')
+def verifyCompileProviders = tasks.register('verifyCompileProviders', Exec) {
+    inputs.file(providerLock)
+    inputs.file('tools/verify_compatibility_providers.py')
+    outputs.files(providerPins.findAll { it.compile }.collect { verifiedProviderDir.map { dir -> dir.file(it.filename) } })
     outputs.upToDateWhen { false }
-    doLast {
-        def target = goetyJar.get().asFile
-        def expected = '372e59756123de38cc30a521f776f885a52f5317bbde1b95452a6be9dcc6efca8c9d717e4f534b19e21ffbc18d6d071775f3e30929de0b6f6f5e9cb6b520ae74'
-        def digest = { File f ->
-            def md = java.security.MessageDigest.getInstance('SHA-512')
-            f.withInputStream { stream ->
-                byte[] buf = new byte[65536]
-                for (int n = stream.read(buf); n != -1; n = stream.read(buf)) md.update(buf, 0, n)
-            }
-            md.digest().encodeHex().toString()
-        }
-        if (!target.isFile()) {
-            target.parentFile.mkdirs()
-            def temporary = new File(target.parentFile, target.name + '.part')
-            try {
-                def connection = new URI('https://cdn.modrinth.com/data/4ZVIxU8x/versions/9DZs33ZX/goety-3.2.3.jar').toURL().openConnection()
-                connection.connectTimeout = 30000
-                connection.readTimeout = 90000
-                connection.inputStream.withCloseable { stream -> temporary.withOutputStream { out -> out << stream } }
-                if (digest(temporary) != expected) throw new GradleException('Goety provider SHA512 mismatch')
-                java.nio.file.Files.move(temporary.toPath(), target.toPath(), java.nio.file.StandardCopyOption.ATOMIC_MOVE)
-            } finally { temporary.delete() }
-        }
-        if (digest(target) != expected) throw new GradleException('Goety provider SHA512 mismatch')
-    }
+    commandLine python.get(), 'tools/verify_compatibility_providers.py', 'compile', verifiedProviderDir.get().asFile.absolutePath
 }
-dependencies { compileOnly files(goetyJar) }
-tasks.named('compileJava') { dependsOn fetchGoety }
+dependencies {
+    compileOnly files(providerPins.findAll { it.compile }.collect { pin -> verifiedProviderDir.map { dir -> dir.file(pin.filename) } })
+}
+tasks.named('compileJava') { dependsOn verifyCompileProviders }
+def auditProviderAbi = tasks.register('auditProviderAbi', Exec) {
+    dependsOn verifyCompileProviders
+    inputs.file(providerLock)
+    inputs.file('tools/verify_compatibility_providers.py')
+    inputs.dir('src/main/java')
+    inputs.dir('src/main/resources')
+    commandLine python.get(), 'tools/verify_compatibility_providers.py', 'audit', verifiedProviderDir.get().asFile.absolutePath
+}
+tasks.named('check') { dependsOn auditProviderAbi }

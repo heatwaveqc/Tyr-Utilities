@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "source": {
+    "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+    "commit": "4f92b2aea943acc9c28678764eb65595e7530a34"
+  },
+  "providers": [
+    {
+      "slug": "goety",
+      "filename": "goety-3.2.3.jar",
+      "algorithm": "sha512",
+      "digest": "372e59756123de38cc30a521f776f885a52f5317bbde1b95452a6be9dcc6efca8c9d717e4f534b19e21ffbc18d6d071775f3e30929de0b6f6f5e9cb6b520ae74",
+      "urls": [
+        "https://cdn.modrinth.com/data/4ZVIxU8x/versions/9DZs33ZX/goety-3.2.3.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "4cc2fb96fd47f0cf6c12c72361f86273126542bb"
+    },
+    {
+      "slug": "apotheosis",
+      "filename": "Apotheosis-1.21.1-8.9.0.jar",
+      "algorithm": "sha512",
+      "digest": "b3022bc31f4e9f99d298c36486e09cad308d4aa87e2aa65a341809aeca41f0067e744086768884959036a46685d4c0babc4274600884ad8962fe9d080d8ef3ee",
+      "urls": [
+        "https://cdn.modrinth.com/data/rqFWfVlz/versions/veL1ccTb/Apotheosis-1.21.1-8.9.0.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "0a30251972f008e26c6034ee37d733377797750d"
+    },
+    {
+      "slug": "placebo",
+      "filename": "Placebo-1.21.1-9.9.4.jar",
+      "algorithm": "sha512",
+      "digest": "4f3a9c5974132f3638c262c56b0c2886df2bc58027c961aa11d06d0ae2e608b63f24f949b2f8c240989e2a1bfe303fd237c5f2d49269453ad6c2ff1f85f2c648",
+      "urls": [
+        "https://cdn.modrinth.com/data/tCkE8p2N/versions/B5zbSVlT/Placebo-1.21.1-9.9.4.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "21de0d0288f4b5d0d79e82e693e012dca7ddf13b"
+    },
+    {
+      "slug": "projecte",
+      "filename": "ProjectE-1.21.1-PE1.1.0.jar",
+      "algorithm": "sha1",
+      "digest": "24fb5997727453a15e956522761a3f586e646c2a",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/6611/984/ProjectE-1.21.1-PE1.1.0.jar",
+        "https://edge.forgecdn.net/files/6611/984/ProjectE-1.21.1-PE1.1.0.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "d1d1f5acf27c282264dca364ddb8a8b387766868"
+    },
+    {
+      "slug": "evilcraft",
+      "filename": "evilcraft-1.21.1-neoforge-1.2.102.jar",
+      "algorithm": "sha512",
+      "digest": "278ab7cadb9077400563e2a238efdf63aecc71dbcd61b81db7620d020f3ff5420bff522057c60ef57a47cc7efd3bf0f9cb16c69c31ec0b9d9aed0c8fed29a5d5",
+      "urls": [
+        "https://cdn.modrinth.com/data/3ANq2btA/versions/BqnK0hRq/evilcraft-1.21.1-neoforge-1.2.102.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "767af23290f24a023d2956e1446c0e8a8715efab"
+    },
+    {
+      "slug": "cyclops-core",
+      "filename": "cyclopscore-1.21.1-neoforge-1.30.1.jar",
+      "algorithm": "sha512",
+      "digest": "8ea7ac02f7b0d74461a2e509cd3b06e307f0679fdf4f90445f3094d7d6cc7f349103967d03708288a4d56f4442b8b1ce1f2d6425a326e3a1ba4061114b3917f0",
+      "urls": [
+        "https://cdn.modrinth.com/data/Z9DM0LJ4/versions/axSK9vET/cyclopscore-1.21.1-neoforge-1.30.1.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "7d51a8971e528d9160af03fe1146c90dce8283a9"
+    },
+    {
+      "slug": "reliquary-reincarnations",
+      "filename": "reliquary-1.21.1-2.0.85.1599.jar",
+      "algorithm": "sha512",
+      "digest": "75e4034ffff03d85ac4647fef6802e8921034de55baa650c32b7826f6eba4406b65fedcf4a8875d1ae8a3b850395a49fd0ad40587d60ffa1a1c62bb3e48c2e37",
+      "urls": [
+        "https://cdn.modrinth.com/data/fQO83PId/versions/NjITe5sZ/reliquary-1.21.1-2.0.85.1599.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "d6906673c8cba0debd5d35161917bf9ec6b32ba6"
+    },
+    {
+      "slug": "curios",
+      "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+      "algorithm": "sha512",
+      "digest": "5981a267686b744e7e3c227f78cbcd5267c14ac6979a28e814695f4589273998563147207fef4a5cdb7cdbdc39797cd95d9e4abadb55869f18e02a38d0654ae5",
+      "urls": [
+        "https://cdn.modrinth.com/data/vvuO3ImH/versions/yohfFbgD/curios-neoforge-9.5.1%2B1.21.1.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "5e5f3a984dd5dd5bd0e47aed2f9e108c8d9e29b5"
+    },
+    {
+      "slug": "apothic-attributes",
+      "filename": "ApothicAttributes-1.21.1-2.11.0.jar",
+      "algorithm": "sha512",
+      "digest": "568580e68016161151fc0254fb0da949b42cf285fa2bf7c3aec1cd320405c430483e9eb990aaddef537bfac4aa4beb21db82fbff9249131e05b15063b6839611",
+      "urls": [
+        "https://cdn.modrinth.com/data/DGaH8Rh0/versions/64fZbLnj/ApothicAttributes-1.21.1-2.11.0.jar"
+      ],
+      "compile": true,
+      "sourceBlob": "07f2f41969bf65c3a8e22c59981c9aece51212b0"
+    },
+    {
+      "slug": "botania-revived",
+      "filename": "Botania-Revived-1.21.1-2.0.2-NeoForge.jar",
+      "algorithm": "sha1",
+      "digest": "b333e5ac4fd55b0e8822238ced0b25b193db9628",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9577/651/Botania-Revived-1.21.1-2.0.2-NeoForge.jar",
+        "https://edge.forgecdn.net/files/9577/651/Botania-Revived-1.21.1-2.0.2-NeoForge.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "04196aee5d0b3cd096bcb750222a3042de280be6"
+    },
+    {
+      "slug": "extra-botany-revived",
+      "filename": "ExtraBotany-1.21.1-1.0.4-NeoForge.jar",
+      "algorithm": "sha1",
+      "digest": "246e372964413d09c5f2fa0c93b95a4c224d1949",
+      "urls": [
+        "https://mediafilez.forgecdn.net/files/9599/226/ExtraBotany-1.21.1-1.0.4-NeoForge.jar",
+        "https://edge.forgecdn.net/files/9599/226/ExtraBotany-1.21.1-1.0.4-NeoForge.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "273431b87fe46d4cd378f8b5c9f4f2d240d26921"
+    },
+    {
+      "slug": "malum",
+      "filename": "malum-1.21.1-1.8.2.jar",
+      "algorithm": "sha512",
+      "digest": "dd9ccc1dea3b090f69f807be3e7a8b99ec6d3d7d6b047e2893cb49ca505860bbf640cf767082c1a32ea403b35e2a9f9d1755327890bbfb2f8778058a9597a99e",
+      "urls": [
+        "https://cdn.modrinth.com/data/jgzwYsAN/versions/BIbVs1fo/malum-1.21.1-1.8.2.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "2caa7abf96c8b006d29a258dcab70e320f52be9e"
+    },
+    {
+      "slug": "neovitae",
+      "filename": "neovitae-1.21.1-1.1.54.jar",
+      "algorithm": "sha512",
+      "digest": "733329d33fe278e6f95841ed93a068500f5775153c0db32ff8e39da775fe67d26434dbbe29f6aa1001869da89c98c2148c9bce8ce3a2a2fc493590dfdb5276db",
+      "urls": [
+        "https://cdn.modrinth.com/data/rvaW4C93/versions/AMCHcyqH/neovitae-1.21.1-1.1.54.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "ae3d09bda1ca8ac69e958fe247d55fabbc8d49fe"
+    },
+    {
+      "slug": "irons-spells-n-spellbooks",
+      "filename": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "algorithm": "sha512",
+      "digest": "fd782f98c6c59b193c4832f33775291d2a7e639e1e23dd47510bfb494d99d182bec1253566b9394f96c733a0d0108be34bd729614b82dc29e55e096fdeb96f5b",
+      "urls": [
+        "https://cdn.modrinth.com/data/s4OWxYQQ/versions/slKLosTb/irons_spellbooks-1.21.1-3.16.3.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "c8d2ae45ebd5f3e55bcc7308881027a9505ba170"
+    },
+    {
+      "slug": "occultism",
+      "filename": "occultism-1.21.1-neoforge-1.227.0.jar",
+      "algorithm": "sha512",
+      "digest": "063d775420e1efa916d1ed94f3f5bfc3b00b976b1de6fc333eda9886ea3665aa38254407a18469ed0a334bcac67b204392c9bf197fc10916ce36a9e29abd5ef0",
+      "urls": [
+        "https://cdn.modrinth.com/data/sbJh4AZw/versions/SFDVXWYt/occultism-1.21.1-neoforge-1.227.0.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "2069808bbd7c5eef2e753e6bd1eddef666f2594a"
+    },
+    {
+      "slug": "q-shop",
+      "filename": "qshop-neoforge-1.21.1-1.8.5.jar",
+      "algorithm": "sha256",
+      "digest": "272971b0e12ba139c5e4d1d1b17bd2c89ad8219543de142754312f013113792f",
+      "urls": [
+        "https://github.com/QLNPLUS/Q-shop/releases/download/v1.8.5-neoforge-1.21.1/qshop-neoforge-1.21.1-1.8.5.jar"
+      ],
+      "compile": false,
+      "sourceBlob": "f778b4e8ff880090cf5743e540c8fc6472ed2c54"
+    }
+  ]
+}

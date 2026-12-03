@@ -4,8 +4,8 @@ license="${mod_license}"
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
-displayName="TMM Safe Spawn"
-description="Configurable safe initial Overworld spawn selection. Preserves world seed and configurable biome exclusion radii."
+displayName="Tyr Utilities"
+description="Configurable worldgen and independent native compatibility utilities."
 [[dependencies.${mod_id}]]
 modId="minecraft"
 type="required"
@@ -29,3 +29,8 @@ config="tyr_utilities_qshop.mixins.json"
 
 [[mixins]]
 config="tyr_utilities_storage.mixins.json"
+
+[[mixins]]
+config="tyr_utilities_charms.mixins.json"
+[[mixins]]
+config="tyr_utilities_capture.mixins.json"
