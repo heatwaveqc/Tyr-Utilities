@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.heatwaveqc.tyr.utilities.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "IronsAlchemistFlaskSafetyMixin",
+    "OccultismPartnerFlaskSafetyMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "io.github.heatwaveqc.tyr.utilities.compatgate.FlasksMixinPlugin"
+}

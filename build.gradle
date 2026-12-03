@@ -42,7 +42,10 @@ dependencies {
 }
 tasks.named('test', Test) {
     useJUnitPlatform()
-    filter { includeTestsMatching (cavePickerAudit ? '*NativePickerControl' : (tectonicAuditDir.isPresent() ? '*TectonicRegistryControl' : '*NativeVanillaBiomeControl')) }
+    filter {
+        includeTestsMatching (cavePickerAudit ? '*NativePickerControl' : (tectonicAuditDir.isPresent() ? '*TectonicRegistryControl' : '*NativeVanillaBiomeControl'))
+        includeTestsMatching 'io.github.heatwaveqc.tyr.utilities.*'
+    }
     maxHeapSize = '2g'
     testLogging { events 'passed', 'failed', 'skipped'; showStandardStreams = true; exceptionFormat = 'full' }
 }
@@ -56,3 +59,30 @@ tasks.named('processResources', ProcessResources) {
 }
 tasks.named('jar', Jar) { from('LICENSE', 'THIRD_PARTY_NOTICES.md') }
 tasks.named('check') { dependsOn tasks.named('offlineChecks') }
+
+// Exact external artifacts are verified before compilation. No runtime provider
+// dependency is added, and no provider bytecode is packaged.
+def providerLock = file('providers/compatibility-lock.json')
+def providerPins = new groovy.json.JsonSlurper().parse(providerLock).providers
+def verifiedProviderDir = layout.buildDirectory.dir('verified-compile-providers')
+def python = providers.gradleProperty('pythonCommand').orElse(org.gradle.internal.os.OperatingSystem.current().isWindows() ? 'python' : 'python3')
+def verifyCompileProviders = tasks.register('verifyCompileProviders', Exec) {
+    inputs.file(providerLock)
+    inputs.file('tools/verify_compatibility_providers.py')
+    outputs.files(providerPins.findAll { it.compile }.collect { verifiedProviderDir.map { dir -> dir.file(it.filename) } })
+    outputs.upToDateWhen { false }
+    commandLine python.get(), 'tools/verify_compatibility_providers.py', 'compile', verifiedProviderDir.get().asFile.absolutePath
+}
+dependencies {
+    compileOnly files(providerPins.findAll { it.compile }.collect { pin -> verifiedProviderDir.map { dir -> dir.file(pin.filename) } })
+}
+tasks.named('compileJava') { dependsOn verifyCompileProviders }
+def auditProviderAbi = tasks.register('auditProviderAbi', Exec) {
+    dependsOn verifyCompileProviders
+    inputs.file(providerLock)
+    inputs.file('tools/verify_compatibility_providers.py')
+    inputs.dir('src/main/java')
+    inputs.dir('src/main/resources')
+    commandLine python.get(), 'tools/verify_compatibility_providers.py', 'audit', verifiedProviderDir.get().asFile.absolutePath
+}
+tasks.named('check') { dependsOn auditProviderAbi }
