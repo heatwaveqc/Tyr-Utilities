@@ -127,15 +127,23 @@
     },
     {
       "slug": "botania-revived",
-      "filename": "Botania-Revived-1.21.1-2.0.2-NeoForge.jar",
-      "algorithm": "sha1",
-      "digest": "b333e5ac4fd55b0e8822238ced0b25b193db9628",
+      "filename": "Botania-Revived-1.21.1-3.0.1-NeoForge.jar",
+      "algorithm": "sha256",
+      "digest": "e462f9da2b32d9dbad44ad7947c82b032fd3969bd56bc6815ff6d8aa11210bf9",
       "urls": [
-        "https://mediafilez.forgecdn.net/files/9577/651/Botania-Revived-1.21.1-2.0.2-NeoForge.jar",
-        "https://edge.forgecdn.net/files/9577/651/Botania-Revived-1.21.1-2.0.2-NeoForge.jar"
+        "https://mediafilez.forgecdn.net/files/10043/802/Botania-Revived-1.21.1-3.0.1-NeoForge.jar",
+        "https://edge.forgecdn.net/files/10043/802/Botania-Revived-1.21.1-3.0.1-NeoForge.jar"
       ],
       "compile": false,
-      "sourceBlob": "04196aee5d0b3cd096bcb750222a3042de280be6"
+      "sourceBlob": "79989e8c6a90d98d6c895d8d78b0242feb284687",
+      "source": {
+        "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+        "commit": "5b99a62e2933b272acfbfe630d2609edbbeca68a",
+        "path": "docs/qa/provider-targets-20261204-authenticated.json"
+      },
+      "publisherHashes": {
+        "sha1": "38f496e47649a026ca564f08518ac5b53d53e0af"
+      }
     },
     {
       "slug": "extra-botany-revived",
@@ -162,14 +170,23 @@
     },
     {
       "slug": "neovitae",
-      "filename": "neovitae-1.21.1-1.1.54.jar",
-      "algorithm": "sha512",
-      "digest": "733329d33fe278e6f95841ed93a068500f5775153c0db32ff8e39da775fe67d26434dbbe29f6aa1001869da89c98c2148c9bce8ce3a2a2fc493590dfdb5276db",
+      "filename": "neovitae-1.21.1-1.1.55.jar",
+      "algorithm": "sha256",
+      "digest": "b151a085eeb65e147d4f45f138faa774096d9139ef5953ddd2d0cd2755ffaff3",
       "urls": [
-        "https://cdn.modrinth.com/data/rvaW4C93/versions/AMCHcyqH/neovitae-1.21.1-1.1.54.jar"
+        "https://cdn.modrinth.com/data/rvaW4C93/versions/BbmpgYXw/neovitae-1.21.1-1.1.55.jar"
       ],
       "compile": false,
-      "sourceBlob": "ae3d09bda1ca8ac69e958fe247d55fabbc8d49fe"
+      "sourceBlob": "79989e8c6a90d98d6c895d8d78b0242feb284687",
+      "source": {
+        "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+        "commit": "5b99a62e2933b272acfbfe630d2609edbbeca68a",
+        "path": "docs/qa/provider-targets-20261204-authenticated.json"
+      },
+      "publisherHashes": {
+        "sha1": "59660508e4328579f847aa848475ae9249d5464f",
+        "sha512": "6384cacfcc0d4a57eefe3e02972dc5642ff7a3ad6ad43554fa0407e573c5ee87d49da2207bdedc02424eba15d058fca4cb22e6f68c7d4ae4be08faafb3097d88"
+      }
     },
     {
       "slug": "irons-spells-n-spellbooks",

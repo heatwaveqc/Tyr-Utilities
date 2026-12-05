@@ -47,9 +47,18 @@ class ExactProviderMixinPluginTest {
         }
         var flasks = new FlasksMixinPlugin().requirements();
         var iron = flasks.get("IronsAlchemistFlaskSafetyMixin");
-        assertEquals(Map.of("irons_spellbooks", "1.21.1-3.16.4", "neovitae", "1.1.54"), iron);
-        assertFalse(ExactProviderMixinPlugin.supports(iron, Map.of("irons_spellbooks", "1.21.1-3.16.3", "neovitae", "1.1.54")));
-        assertFalse(ExactProviderMixinPlugin.supports(iron, Map.of("irons_spellbooks", "1.21.1-3.16.4", "neovitae", "1.1.55")));
-        assertEquals(Map.of("occultism", "1.227.0", "neovitae", "1.1.54"), flasks.get("OccultismPartnerFlaskSafetyMixin"));
+        assertEquals(Map.of("irons_spellbooks", "1.21.1-3.16.4", "neovitae", "1.1.55"), iron);
+        assertFalse(ExactProviderMixinPlugin.supports(iron, Map.of("irons_spellbooks", "1.21.1-3.16.3", "neovitae", "1.1.55")));
+        assertFalse(ExactProviderMixinPlugin.supports(iron, Map.of("irons_spellbooks", "1.21.1-3.16.4", "neovitae", "1.1.54")));
+        assertEquals(Map.of("occultism", "1.227.0", "neovitae", "1.1.55"), flasks.get("OccultismPartnerFlaskSafetyMixin"));
+    }
+    @Test void botaniaStorageRequiresExactNewPair() {
+        var storage = new StorageMixinPlugin().requirements();
+        for (String mixin : java.util.List.of("PortableStorageBotaniaBackedInventoryMixin", "PortableStorageMiniHandbagMenuMixin")) {
+            var required = storage.get(mixin);
+            assertEquals(Map.of("botania", "3.0.1", "extrabotany", "1.0.4"), required);
+            assertFalse(ExactProviderMixinPlugin.supports(required, Map.of("botania", "2.0.2", "extrabotany", "1.0.4")));
+            assertFalse(ExactProviderMixinPlugin.supports(required, Map.of("botania", "3.0.1")));
+        }
     }
 }

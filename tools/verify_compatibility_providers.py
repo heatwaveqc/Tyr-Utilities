@@ -37,6 +37,10 @@ def validate_jar(path, pin):
     with path.open("rb") as stream:
         actual = hashlib.file_digest(stream, pin["algorithm"]).hexdigest()
     require(actual == pin["digest"] and zipfile.is_zipfile(path), "Provider bytes changed: " + path.name)
+    for algorithm, digest in pin.get("publisherHashes", {}).items():
+        require(algorithm in {"sha1", "sha256", "sha512"}, "Unsupported publisher digest")
+        with path.open("rb") as stream:
+            require(hashlib.file_digest(stream, algorithm).hexdigest() == digest, "Publisher digest mismatch: " + path.name)
 
 def fetch(pin, dest):
     path = dest / pin["filename"]
@@ -136,6 +140,15 @@ def audit(pins, dest):
         if pin["slug"] not in TARGETS:
             continue
         actual = loader_versions(dest / pin["filename"])
+        if pin["slug"] in {"botania-revived", "extra-botany-revived", "neovitae"}:
+            with zipfile.ZipFile(dest / pin["filename"]) as jar:
+                metadata = next(n for n in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml") if n in jar.namelist())
+                doc = tomllib.loads(jar.read(metadata).decode("utf-8-sig"))
+                print("NATIVE DEPENDENCIES", pin["slug"], json.dumps(doc.get("dependencies", {}), sort_keys=True, default=str), flush=True)
+                if pin["slug"] == "neovitae":
+                    print("FLASK RESOURCE CANDIDATES", json.dumps(sorted(n for n in jar.namelist() if "flask" in n.lower() and (n.endswith(".class") or n.endswith(".json")))), flush=True)
+                if pin["slug"] == "botania-revived":
+                    print("BOTANIA INVENTORY CANDIDATES", json.dumps(sorted(n for n in jar.namelist() if n.endswith(".class") and ("ItemBackedInventory" in n or "FlowerPouch" in n))), flush=True)
         print("LOADER", pin["slug"], json.dumps(actual, sort_keys=True), flush=True)
         require(not (versions.keys() & actual.keys()), "Duplicate audited mod ID")
         versions.update(actual)

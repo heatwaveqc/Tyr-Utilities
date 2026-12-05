@@ -4,7 +4,7 @@ Native mod ID remains `tmm_safe_spawn` for compatibility. Minecraft 1.21.1 / Neo
 
 ## Provider compatibility lock provenance
 
-The first-pass TMM #1035 candidate lock retains the original source for unchanged rows. Updated rows carry their own `source` (repository, commit and matrix path) and `sourceBlob` identifying the exact surveyed candidate matrix, not an integrated Packwiz metafile. Candidate bytes were hash-verified in [TMM run 47465070833](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/actions/runs/47465070833); the local compile and native ABI checks must still pass, and final TMM selection remains pending. Neo Vitae remains at 1.1.54 while 1.1.55 is dependency-held. No runtime acceptance implied.
+The first-pass TMM #1035 candidate lock retains the original source for unchanged rows. Updated rows carry their own `source` (repository, commit and matrix path) and `sourceBlob` identifying the exact surveyed candidate matrix, not an integrated Packwiz metafile. Candidate bytes were hash-verified in [TMM run 47465070833](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/actions/runs/47465070833); the local compile and native ABI checks must still pass, and final TMM selection remains pending. Owner selected Neo Vitae 1.1.55 and Botania Revived 3.0.1 for compatibility investigation; these rows record SHA256 from owner-supplied Drive file metadata and independently advertised publisher hashes. Hosted download must match both, and native dependencies (including Extra Botany), registry/behavior contracts and ABI must be reviewed before release. No claim of resolved dependency holds. No runtime acceptance implied.
 
 ## Optional compatibility configuration
 

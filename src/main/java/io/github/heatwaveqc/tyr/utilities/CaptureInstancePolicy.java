@@ -9,9 +9,9 @@ import net.neoforged.fml.ModList;
 public final class CaptureInstancePolicy {
     private static final String DOLORIS = "neovitae:daemonium_doloris";
     private static final String NATIVE_CLASS = "com.breakinblocks.neovitae.common.entity.mob.DaemoniumDolorisEntity";
-    // Both versions have an exact native ABI audit; unknown releases remain fail-closed.
+    // Only explicitly audited native ABI versions; unknown releases remain fail-closed.
     private static boolean reviewedNeoVersion(String version) {
-        return "1.1.53".equals(version) || "1.1.54".equals(version);
+        return "1.1.53".equals(version) || "1.1.54".equals(version) || "1.1.55".equals(version);
     }
 
     private CaptureInstancePolicy() {}
