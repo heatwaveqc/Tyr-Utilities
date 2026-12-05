@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2-dev — locally generated Infinity Cave compatibility
+
+- Optional in-memory native server-data pack generated from the consumer's five hash-locked installed provider archives, before worldgen registry loading; absent/disabled config does nothing.
+- Preserve original C3 terrain policy, numeric notation, exact semantic digest and native fluid picker. No provider archive, copied worldgen definition or generated output bundled.
+- Exact prior functional candidate 802a0254 passed native registry parity and repeated load tests in run 47550278753. This development dependency still needs final versioned CI and TMM fresh-world client/server acceptance (#830/#1036). Not a gameplay-certified release.
+
 ## 0.1.1-dev — TMM provider compatibility
 
 - Exact compile/audit locks refreshed for EvilCraft 1.2.103, Cyclops Core 1.30.2, Curios 9.6.1, Reliquary 2.0.87.1606, Iron's Spells 3.16.4, Botania Revived 3.0.1 and Neo Vitae 1.1.55.
