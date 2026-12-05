@@ -35,4 +35,21 @@ class ExactProviderMixinPluginTest {
             }
         }
     }
+    @Test void candidateCaptureAndFlaskGatesRejectLegacyVersions() {
+        var capture = new CaptureMixinPlugin().requirements();
+        for (var entry : capture.entrySet()) {
+            var evil = entry.getKey().startsWith("EvilCraft");
+            var id = evil ? "evilcraft" : "reliquary";
+            var current = evil ? "1.2.103" : "2.0.87";
+            var legacy = evil ? "1.2.102" : "2.0.85";
+            assertEquals(Map.of(id, current), entry.getValue());
+            assertFalse(ExactProviderMixinPlugin.supports(entry.getValue(), Map.of(id, legacy)));
+        }
+        var flasks = new FlasksMixinPlugin().requirements();
+        var iron = flasks.get("IronsAlchemistFlaskSafetyMixin");
+        assertEquals(Map.of("irons_spellbooks", "1.21.1-3.16.4", "neovitae", "1.1.54"), iron);
+        assertFalse(ExactProviderMixinPlugin.supports(iron, Map.of("irons_spellbooks", "1.21.1-3.16.3", "neovitae", "1.1.54")));
+        assertFalse(ExactProviderMixinPlugin.supports(iron, Map.of("irons_spellbooks", "1.21.1-3.16.4", "neovitae", "1.1.55")));
+        assertEquals(Map.of("occultism", "1.227.0", "neovitae", "1.1.54"), flasks.get("OccultismPartnerFlaskSafetyMixin"));
+    }
 }

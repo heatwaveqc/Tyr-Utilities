@@ -52,47 +52,67 @@
     },
     {
       "slug": "evilcraft",
-      "filename": "evilcraft-1.21.1-neoforge-1.2.102.jar",
+      "filename": "evilcraft-1.21.1-neoforge-1.2.103.jar",
       "algorithm": "sha512",
-      "digest": "278ab7cadb9077400563e2a238efdf63aecc71dbcd61b81db7620d020f3ff5420bff522057c60ef57a47cc7efd3bf0f9cb16c69c31ec0b9d9aed0c8fed29a5d5",
+      "digest": "10d3b323b695bcce153ef4dacad7c78c7589b03ddb5ef38c17463ec086b6066c033a84f243ecd4064dcc64ef8a8f9511d33a37b32050cc32dbd553353e032049",
       "urls": [
-        "https://cdn.modrinth.com/data/3ANq2btA/versions/BqnK0hRq/evilcraft-1.21.1-neoforge-1.2.102.jar"
+        "https://cdn.modrinth.com/data/3ANq2btA/versions/Xq3b1K2q/evilcraft-1.21.1-neoforge-1.2.103.jar"
       ],
       "compile": true,
-      "sourceBlob": "767af23290f24a023d2956e1446c0e8a8715efab"
+      "sourceBlob": "fe94937b264b8b79b344a680b5e7a02132311e95",
+      "source": {
+        "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+        "commit": "5f6f82eead9f91c194a3bfde203a7830b22fca16",
+        "path": "docs/qa/provider-targets-20261204.json"
+      }
     },
     {
       "slug": "cyclops-core",
-      "filename": "cyclopscore-1.21.1-neoforge-1.30.1.jar",
+      "filename": "cyclopscore-1.21.1-neoforge-1.30.2.jar",
       "algorithm": "sha512",
-      "digest": "8ea7ac02f7b0d74461a2e509cd3b06e307f0679fdf4f90445f3094d7d6cc7f349103967d03708288a4d56f4442b8b1ce1f2d6425a326e3a1ba4061114b3917f0",
+      "digest": "c5e7d8680963501908eec19b009e2f8b7265768a13f69bb4d581ad71d16c2e2aa11497da64ac7bae9a561009663fea7fc655a7029a68e3d2579a53f63419564b",
       "urls": [
-        "https://cdn.modrinth.com/data/Z9DM0LJ4/versions/axSK9vET/cyclopscore-1.21.1-neoforge-1.30.1.jar"
+        "https://cdn.modrinth.com/data/Z9DM0LJ4/versions/mbABgx56/cyclopscore-1.21.1-neoforge-1.30.2.jar"
       ],
       "compile": true,
-      "sourceBlob": "7d51a8971e528d9160af03fe1146c90dce8283a9"
+      "sourceBlob": "fe94937b264b8b79b344a680b5e7a02132311e95",
+      "source": {
+        "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+        "commit": "5f6f82eead9f91c194a3bfde203a7830b22fca16",
+        "path": "docs/qa/provider-targets-20261204.json"
+      }
     },
     {
       "slug": "reliquary-reincarnations",
-      "filename": "reliquary-1.21.1-2.0.85.1599.jar",
+      "filename": "reliquary-1.21.1-2.0.87.1606.jar",
       "algorithm": "sha512",
-      "digest": "75e4034ffff03d85ac4647fef6802e8921034de55baa650c32b7826f6eba4406b65fedcf4a8875d1ae8a3b850395a49fd0ad40587d60ffa1a1c62bb3e48c2e37",
+      "digest": "284e55322f25add7ae594029b7a6cfb42208041972d44c8efeece3a663604aec392f48bced295df33b503631d74eb773eaf7e6939e4039d259f80f3c0f73e8ba",
       "urls": [
-        "https://cdn.modrinth.com/data/fQO83PId/versions/NjITe5sZ/reliquary-1.21.1-2.0.85.1599.jar"
+        "https://cdn.modrinth.com/data/fQO83PId/versions/QVuRkPfR/reliquary-1.21.1-2.0.87.1606.jar"
       ],
       "compile": true,
-      "sourceBlob": "d6906673c8cba0debd5d35161917bf9ec6b32ba6"
+      "sourceBlob": "fe94937b264b8b79b344a680b5e7a02132311e95",
+      "source": {
+        "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+        "commit": "5f6f82eead9f91c194a3bfde203a7830b22fca16",
+        "path": "docs/qa/provider-targets-20261204.json"
+      }
     },
     {
       "slug": "curios",
-      "filename": "curios-neoforge-9.5.1+1.21.1.jar",
+      "filename": "curios-neoforge-9.6.1+1.21.1.jar",
       "algorithm": "sha512",
-      "digest": "5981a267686b744e7e3c227f78cbcd5267c14ac6979a28e814695f4589273998563147207fef4a5cdb7cdbdc39797cd95d9e4abadb55869f18e02a38d0654ae5",
+      "digest": "da2b98fac6c9c01cddbc37e35392f9ba4ef430b580549297bfbff2f04632d31b63da66f5db281e28bc7828f7a0f31672c0a71008ac8f2f530fe43e78ae0c4bc0",
       "urls": [
-        "https://cdn.modrinth.com/data/vvuO3ImH/versions/yohfFbgD/curios-neoforge-9.5.1%2B1.21.1.jar"
+        "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-9.6.1%2B1.21.1.jar"
       ],
       "compile": true,
-      "sourceBlob": "5e5f3a984dd5dd5bd0e47aed2f9e108c8d9e29b5"
+      "sourceBlob": "fe94937b264b8b79b344a680b5e7a02132311e95",
+      "source": {
+        "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+        "commit": "5f6f82eead9f91c194a3bfde203a7830b22fca16",
+        "path": "docs/qa/provider-targets-20261204.json"
+      }
     },
     {
       "slug": "apothic-attributes",
@@ -153,14 +173,19 @@
     },
     {
       "slug": "irons-spells-n-spellbooks",
-      "filename": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "filename": "irons_spellbooks-1.21.1-3.16.4.jar",
       "algorithm": "sha512",
-      "digest": "fd782f98c6c59b193c4832f33775291d2a7e639e1e23dd47510bfb494d99d182bec1253566b9394f96c733a0d0108be34bd729614b82dc29e55e096fdeb96f5b",
+      "digest": "05309957ea3fee35c337b001b8a6d9d457a2d299f1c36ab376de18fae10a8d7ae61688b0a746ddde15667bab532627999e7c8ae140f23e9af721c4a0e642d957",
       "urls": [
-        "https://cdn.modrinth.com/data/s4OWxYQQ/versions/slKLosTb/irons_spellbooks-1.21.1-3.16.3.jar"
+        "https://cdn.modrinth.com/data/s4OWxYQQ/versions/Gzh2DpBL/irons_spellbooks-1.21.1-3.16.4.jar"
       ],
       "compile": false,
-      "sourceBlob": "c8d2ae45ebd5f3e55bcc7308881027a9505ba170"
+      "sourceBlob": "fe94937b264b8b79b344a680b5e7a02132311e95",
+      "source": {
+        "repository": "heatwaveqc/Too-Much-Magic-Modpack",
+        "commit": "5f6f82eead9f91c194a3bfde203a7830b22fca16",
+        "path": "docs/qa/provider-targets-20261204.json"
+      }
     },
     {
       "slug": "occultism",

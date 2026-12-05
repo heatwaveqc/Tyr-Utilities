@@ -2,6 +2,10 @@
 
 Native mod ID remains `tmm_safe_spawn` for compatibility. Minecraft 1.21.1 / NeoForge 21.1.265 / Java 21. The original Safe Spawn and Infinity Cave controls remain supported. For source verification use Java 21, Gradle 9.2.1, Python 3.11+ (override `-PpythonCommand=...` if needed), curl and `javap` on PATH; run `gradle --no-daemon check jar`. The exact external compile/audit artifacts are hash-verified against `providers/compatibility-lock.json`, never packaged or required at runtime.
 
+## Provider compatibility lock provenance
+
+The first-pass TMM #1035 candidate lock retains the original source for unchanged rows. Updated rows carry their own `source` (repository, commit and matrix path) and `sourceBlob` identifying the exact surveyed candidate matrix, not an integrated Packwiz metafile. Candidate bytes were hash-verified in [TMM run 47465070833](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/actions/runs/47465070833); the local compile and native ABI checks must still pass, and final TMM selection remains pending. Neo Vitae remains at 1.1.54 while 1.1.55 is dependency-held. No runtime acceptance implied.
+
 ## Optional compatibility configuration
 
 All eight additional features default to false in `tyr-utilities-compatibility.toml` (common config); align client and server settings and restart after changes. Enable only after reviewing the exact provider versions and removing the equivalent legacy Economy hooks in a coordinated consumer cutover. The mixin gates require the reviewed native loader versions; the source ABI audit checks those versions against the locked JARs. No claim of provider-present gameplay acceptance. 
