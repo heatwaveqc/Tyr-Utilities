@@ -42,9 +42,9 @@ jobs:
     concurrency:
       group: tyr-native-integration-local
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@2e9ff86b9e02b745abffb5deb353436cb49c40ba
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
     with:
-      tooling_sha: '2e9ff86b9e02b745abffb5deb353436cb49c40ba'
+      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
   execute:
     if: >-
       github.repository == 'heatwaveqc/Tyr-Utilities' &&
@@ -69,9 +69,9 @@ jobs:
     concurrency:
       group: tyr-native-integration-local
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@2e9ff86b9e02b745abffb5deb353436cb49c40ba
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
     with:
-      tooling_sha: '2e9ff86b9e02b745abffb5deb353436cb49c40ba'
+      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
   revoke:
     if: >-
       github.repository == 'heatwaveqc/Tyr-Utilities' &&
@@ -90,9 +90,9 @@ jobs:
     concurrency:
       group: tyr-native-integration-local
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@2e9ff86b9e02b745abffb5deb353436cb49c40ba
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
     with:
-      tooling_sha: '2e9ff86b9e02b745abffb5deb353436cb49c40ba'
+      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
   main_ci:
     if: ${{ needs.execute.outputs.main_sha != '' }}
     needs: execute
@@ -102,7 +102,7 @@ jobs:
       checks: read
       pull-requests: read
       issues: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-main-ci.yml@2e9ff86b9e02b745abffb5deb353436cb49c40ba
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-main-ci.yml@a3d02b950e4a28458d606fdf96c8640b732ff215
     with:
-      tooling_sha: '2e9ff86b9e02b745abffb5deb353436cb49c40ba'
+      tooling_sha: 'a3d02b950e4a28458d606fdf96c8640b732ff215'
       source_sha: ${{ needs.execute.outputs.main_sha }}

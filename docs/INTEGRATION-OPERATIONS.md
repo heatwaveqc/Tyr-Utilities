@@ -1,6 +1,6 @@
 # Production integration operations
 
-Owner Standards #103 delegates routine approved infrastructure/product integration to the designated ecosystem integrator. Shared live governance controls review; executable tooling is pinned to `2e9ff86b9e02b745abffb5deb353436cb49c40ba`. Release wrappers use `6ec22a706c92dccd41e747c3783e56c44e54627f` and its exact reviewed inner source.
+Owner Standards #103 delegates routine approved infrastructure/product integration to the designated ecosystem integrator. Shared live governance controls review; executable tooling is pinned to `a3d02b950e4a28458d606fdf96c8640b732ff215`. Release wrappers use `6ec22a706c92dccd41e747c3783e56c44e54627f` and its exact reviewed inner source.
 
 The trusted native caller uses schema 2, central production classification and automatic QA profiles. New ordinary Java/resources/config/tests/docs/build inputs need no filename or acceptance-issue list edit. Sensitive workflows, credentials, settings and trusted integration/release tools go to the authorized integrator/admin for heightened review. Required native checks remain mandatory. All old fixture-only/static-QA eligibility examples are historical, superseded by committed schema-2 config.
 
