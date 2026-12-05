@@ -43,7 +43,7 @@ jobs:
       contents: write
       actions: read
       issues: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@0b5f0c30f6b09bb52c3bb7646b3d55e09d67b182
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@6ec22a706c92dccd41e747c3783e56c44e54627f
     with:
       mode: ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }}
       gradle_version: '9.2.1'
