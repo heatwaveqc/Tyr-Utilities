@@ -45,7 +45,10 @@ public final class InfinityRouterTest {
             String name=row.getAsJsonObject().get("filename").getAsString();installed.put(name,audit.resolve(name));
         }
         byte[] generated=InfinityRouter.generate(contract,installed,Set.of());
-        assertEquals(Files.readString(audit.resolve("semantic-router.json")),new String(generated,java.nio.charset.StandardCharsets.UTF_8));
+        String delivered=new String(generated,java.nio.charset.StandardCharsets.UTF_8);
+        assertEquals(Files.readString(audit.resolve("semantic-router.json")),InfinityRouter.canonical(JsonParser.parseString(delivered)));
+        assertEquals(contract.get("expected_semantic_sha256").getAsString(),InfinityRouter.semanticDigest(generated));
+        assertFalse(delivered.contains("17976931348623157"+"0".repeat(100)), "Do not deliver expanded maximum-double token");
         assertThrows(IllegalArgumentException.class,()->InfinityRouter.generate(contract,installed,Set.of("terralith")));
         assertThrows(IllegalArgumentException.class,()->InfinityRouter.generate(contract,Map.of(),Set.of()));
         var bad=contract.deepCopy();bad.addProperty("expected_semantic_sha256","0".repeat(64));
@@ -70,7 +73,7 @@ public final class InfinityRouterTest {
                     assertEquals(-128,settings.noiseSettings().minY());assertEquals(448,settings.noiseSettings().height());
                 }
             }
-            System.out.println("INFINITY_NATIVE_ROUTER_PASS "+InfinityRouter.digest(generated,"SHA-256"));
+            System.out.println("INFINITY_NATIVE_ROUTER_PASS "+InfinityRouter.semanticDigest(generated));
         } finally { Files.delete(config); }
     }
 }

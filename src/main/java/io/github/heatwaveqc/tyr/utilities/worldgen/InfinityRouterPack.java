@@ -44,7 +44,7 @@ public final class InfinityRouterPack {
                 }
                 byte[] router=InfinityRouter.generate(contract,files,ids);
                 consumer.accept(createPack(router));
-                org.slf4j.LoggerFactory.getLogger("Tyr/InfinityRouter").info("TYR_INFINITY_ROUTER_READY {}",InfinityRouter.digest(router,"SHA-256"));
+                org.slf4j.LoggerFactory.getLogger("Tyr/InfinityRouter").info("TYR_INFINITY_ROUTER_READY {}",InfinityRouter.semanticDigest(router));
             } catch(IOException|RuntimeException e) {
                 throw new IllegalStateException("Enabled Infinity Cave compatibility failed before registry loading; verify exact provider pins and config",e);
             }

@@ -148,9 +148,18 @@ public final class InfinityRouter {
                     require(OVERLAYS.contains(name.split("/")[2]),"unreviewed Tectonic overlay "+name);
             }
         }
-        byte[] bytes=canonical(makeSettings(infinity,tectonic)).getBytes(StandardCharsets.UTF_8);
+        JsonObject settings=makeSettings(infinity,tectonic);
+        byte[] bytes=canonical(settings).getBytes(StandardCharsets.UTF_8);
         String expected=contract.get("expected_semantic_sha256").getAsString();
         require(expected.matches("[0-9a-f]{64}")&&digest(bytes,"SHA-256").equals(expected),"generated router semantic digest mismatch");
-        return bytes;
+        // The canonical decimal expansion is a hash format only. Minecraft's
+        // JSON reader rejects very long numeric tokens (e.g. Double.MAX_VALUE).
+        // Preserve the original compact scientific notation of the provider data.
+        return settings.toString().getBytes(StandardCharsets.UTF_8);
+    }
+
+    public static String semanticDigest(byte[] json) {
+        return digest(canonical(JsonParser.parseString(new String(json,StandardCharsets.UTF_8)))
+            .getBytes(StandardCharsets.UTF_8),"SHA-256");
     }
 }
