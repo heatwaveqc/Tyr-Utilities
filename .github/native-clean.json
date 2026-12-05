@@ -73,7 +73,7 @@
     "issue_number": 16,
     "writer_id": 41898282
   },
-  "mode": "shadow",
+  "mode": "native",
   "native_profile": {
     "gates": [
       {
