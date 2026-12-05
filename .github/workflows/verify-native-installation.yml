@@ -1,0 +1,42 @@
+name: Native installation generator verification (temporary)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/native-clean.json'
+      - '.github/integration-policy.json'
+      - '.github/integration-qa.json'
+      - '.github/workflows/native-clean.yml'
+      - '.github/workflows/verify-native-installation.yml'
+permissions:
+  contents: read
+jobs:
+  generator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: heatwaveqc/Tyr-Development-Standards
+          ref: d45fed5b3b96b9ad993ba90de9e62097e9dcab15
+          path: _tyr_tools
+          persist-credentials: false
+      - name: Validate canonical generated bundle
+        run: |
+          set -euo pipefail
+          printf '%s\n' '{"module-ci.yml":"Module CI"}' > "$RUNNER_TEMP/workflow-names.json"
+          python3 _tyr_tools/scripts/provision_native_integration.py --config .github/native-clean.json --policy .github/integration-policy.json --qa .github/integration-qa.json --settings-mirror docs/repository-settings.md --workflow-names "$RUNNER_TEMP/workflow-names.json" --tooling-sha d45fed5b3b96b9ad993ba90de9e62097e9dcab15 --output "$RUNNER_TEMP/staged-native"
+          python3 - "$RUNNER_TEMP/staged-native" <<'PY'
+          import json, pathlib, sys
+          root=pathlib.Path(sys.argv[1])
+          for p in ['.github/native-clean.json','.github/integration-policy.json','.github/integration-qa.json']:
+              assert json.loads(pathlib.Path(p).read_text())==json.loads((root/p).read_text()), p
+              print('PASS semantic match', p)
+          p='.github/workflows/native-clean.yml'
+          assert pathlib.Path(p).read_bytes()==(root/p).read_bytes(), p
+          print('PASS exact caller match',p)
+          PY

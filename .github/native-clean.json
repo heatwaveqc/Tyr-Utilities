@@ -1,0 +1,118 @@
+{
+  "allow_clean_advance": false,
+  "allowed_paths": [
+    "docs/native-integration-acceptance.md"
+  ],
+  "authorization": {
+    "allowed_app_ids": [
+      null,
+      1144995
+    ],
+    "issue_id": 6806314018,
+    "issue_number": 16,
+    "mode": "issue-comment"
+  },
+  "baseline": {
+    "evidence": "https://github.com/heatwaveqc/Tyr-Utilities/issues/11#issuecomment-7426293452",
+    "no_bypass": true,
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "parameters": {
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ],
+          "dismiss_stale_reviews_on_push": false,
+          "require_code_owner_review": false,
+          "require_extra_approval_for_unattributed_changes": true,
+          "require_last_push_approval": false,
+          "required_approving_review_count": 0,
+          "required_review_thread_resolution": false,
+          "required_reviewers": []
+        },
+        "type": "pull_request"
+      },
+      {
+        "parameters": {
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "module / verify",
+              "integration_id": 15368
+            },
+            {
+              "context": "tectonic-registry-check",
+              "integration_id": 15368
+            }
+          ],
+          "strict_required_status_checks_policy": true
+        },
+        "type": "required_status_checks"
+      }
+    ],
+    "ruleset_id": 28529278,
+    "verified_at": "2026-12-04T22:44:53Z"
+  },
+  "caller": "native-clean.yml",
+  "candidate_workflow_blob": "3b425e92bf7fd09c4c7350b384f2e44cf77601f5",
+  "integrator_ids": [
+    22598785
+  ],
+  "ledger": {
+    "app_ids": [
+      15368
+    ],
+    "issue_id": 6806314018,
+    "issue_number": 16,
+    "writer_id": 41898282
+  },
+  "mode": "shadow",
+  "native_profile": {
+    "gates": [
+      {
+        "app_id": 15368,
+        "context": "module / verify",
+        "identity_format": "module-commit-v1",
+        "required_steps": [
+          "Checkout exact candidate",
+          "Verify checkout and toolchain selection",
+          "Compile, run module checks, build local JAR",
+          "Verify tests, JAR metadata and record artifact provenance",
+          "Retain verification evidence"
+        ],
+        "workflow": "module-ci.yml",
+        "workflow_blob": "3b425e92bf7fd09c4c7350b384f2e44cf77601f5",
+        "workflow_id": 437551179
+      },
+      {
+        "app_id": 15368,
+        "context": "tectonic-registry-check",
+        "identity_format": "checkout-v1",
+        "required_steps": [
+          "Run actions/checkout@v4",
+          "Run actions/setup-java@v4",
+          "Run gradle/actions/setup-gradle@v4",
+          "Fetch two pinned test-only dependencies and verify SHA512",
+          "Sample native mod-loaded worldgen registries (NO SERVER BOOT)",
+          "Fetch exact Infinity Cave test-only pin",
+          "Verify production compatibility mixin with exact providers (NO SERVER BOOT)"
+        ],
+        "workflow": "module-ci.yml",
+        "workflow_blob": "3b425e92bf7fd09c4c7350b384f2e44cf77601f5",
+        "workflow_id": 437551179
+      }
+    ],
+    "repository_id": 1479845401
+  },
+  "repository": "heatwaveqc/Tyr-Utilities",
+  "schema": 1,
+  "target": "main",
+  "tooling_sha": "d45fed5b3b96b9ad993ba90de9e62097e9dcab15"
+}
