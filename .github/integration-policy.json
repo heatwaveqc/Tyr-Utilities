@@ -8,9 +8,7 @@
   "ledger_issue": 16,
   "ordinary_policy": {
     "main": {
-      "paths": [
-        "docs/native-integration-acceptance.md"
-      ],
+      "scope": "production-v1",
       "workflows": {
         "module-ci.yml": {
           "allowed_skipped": [],

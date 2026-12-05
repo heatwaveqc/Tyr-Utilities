@@ -15,6 +15,7 @@ Resolve current [shared main](https://github.com/heatwaveqc/Tyr-Development-Stan
 - Branches: main only permanent initially; temporary issue-linked PR branches from main. No force pushes or unapproved retirement.
 - Checks: owner-authorized module CI on PRs and main (Java 21, Gradle 9.2.1, check jar plus exact-provider native registry controls); require exact candidate evidence and nonempty JUnit. No gameplay acceptance or binary publication implied.
 - Build/runtime/release: routine module CI under shared policy; no full pack assembly, game launch, publishing or consumer cutover without applicable explicit approval. No secrets in source. Immutable reviewed artifacts for consumers.
-- Integration operations: no queue or scheduled agent installed yet; use bounded manual review per current shared integration-manager role until repository-native evidence tooling is adopted. Source import #2 completed. CI adoption #4; Shared dispatch adoption approved under #6; no other new automation authorized.
 - Initial target: Minecraft 1.21.1, NeoForge, Java 21; verify exact loader/mappings/provider pins from donor.
 
+
+- Integration/release operations: owner-authorized production integration and trusted release dispatch follow [integration operations](docs/INTEGRATION-OPERATIONS.md) and [release operations](docs/MODULE-RELEASE.md). Owner manually publishes releases.
