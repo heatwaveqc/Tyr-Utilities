@@ -52,3 +52,41 @@ jobs:
       - name: Verify production compatibility mixin with exact providers (NO SERVER BOOT)
         working-directory: .
         run: gradle --no-daemon test -PtectonicAuditDir="$RUNNER_TEMP/tectonic-audit" -PcavePickerAudit
+
+      - name: Verify locally generated router against frozen TMM C3 oracle (NO SERVER BOOT)
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/tectonic-audit"
+          curl --fail --location --retry 2 --max-time 90 'https://raw.githubusercontent.com/heatwaveqc/Too-Much-Magic-Modpack/e0aba75bee627622614feadfc6fa62dd2c5dd573/scripts/generate_infinity_compat.py' -o "$dir/oracle.py"
+          mkdir -p "$dir/manifest"
+          curl --fail --location --retry 2 --max-time 90 'https://raw.githubusercontent.com/heatwaveqc/Too-Much-Magic-Modpack/e0aba75bee627622614feadfc6fa62dd2c5dd573/manifest/infinity-compat.json' -o "$dir/manifest/infinity-compat.json"
+          python3 - "$dir" <<'PY'
+          import sys, pathlib, urllib.request, json, hashlib, importlib.util, decimal
+          d=pathlib.Path(sys.argv[1])
+          c=json.loads((d/"manifest/infinity-compat.json").read_text())
+          for row in c["providers"]:
+              p=d/row["filename"]
+              if not p.exists():
+                  with urllib.request.urlopen(urllib.request.Request(row["url"],headers={"User-Agent":"Tyr Utilities exact audit"}),timeout=90) as response:
+                      data=response.read(250_000_001)
+                  assert len(data)<=250_000_000
+                  p.write_bytes(data)
+              assert hashlib.sha512(p.read_bytes()).hexdigest()==row["sha512"]
+          spec=importlib.util.spec_from_file_location("oracle",d/"oracle.py")
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          raw=m.generate_bytes(d,c)
+          assert hashlib.sha256(raw).hexdigest()==c["expected_router_sha256"]
+          def canonical(v):
+              if isinstance(v,dict): return "{"+",".join(json.dumps(k,ensure_ascii=False)+":"+canonical(v[k]) for k in sorted(v))+"}"
+              if isinstance(v,list): return "["+",".join(map(canonical,v))+"]"
+              if isinstance(v,decimal.Decimal):
+                  return "0" if not v else format(v.normalize(),"f")
+              return json.dumps(v,ensure_ascii=False,separators=(",",":"))
+          semantic=canonical(json.loads(raw,parse_float=decimal.Decimal,parse_int=decimal.Decimal))
+          c["expected_semantic_sha256"]=hashlib.sha256(semantic.encode()).hexdigest()
+          c["enabled"]=True
+          (d/"runtime-contract.json").write_text(json.dumps(c))
+          (d/"semantic-router.json").write_text(semantic)
+          print("C3_SEMANTIC_SHA256",c["expected_semantic_sha256"])
+          PY
+          gradle --no-daemon test -PtectonicAuditDir="$dir" -PcavePickerAudit -PinfinityRouterAudit="$dir"

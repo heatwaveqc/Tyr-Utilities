@@ -30,9 +30,14 @@ tasks.register('offlineChecks') { dependsOn checkTasks }
 // Unit test loads the mod loader and registries, but does not launch a server.
 repositories { mavenCentral() }
 def tectonicAuditDir = providers.gradleProperty('tectonicAuditDir')
+def infinityRouterAudit = providers.gradleProperty('infinityRouterAudit')
 def cavePickerAudit = providers.gradleProperty('cavePickerAudit').isPresent()
 dependencies {
     if (cavePickerAudit && !tectonicAuditDir.isPresent()) throw new GradleException('cavePickerAudit requires exact tectonicAuditDir')
+    if (infinityRouterAudit.isPresent()) {
+        if (!cavePickerAudit || !tectonicAuditDir.isPresent()) throw new GradleException('infinityRouterAudit requires exact cavePickerAudit')
+        testRuntimeOnly files("${tectonicAuditDir.get()}/alexscaves-1.1.2-neoforge+1.21.1.jar", "${tectonicAuditDir.get()}/codxlib-1.5.1-neoforge+1.21.1.jar")
+    }
     if (cavePickerAudit) testRuntimeOnly files("${tectonicAuditDir.get()}/infinity_cave-0.7-NeoForge-1.21.1.jar")
     if (tectonicAuditDir.isPresent()) {
         testRuntimeOnly files("${tectonicAuditDir.get()}/tectonic-3.0.28-neoforge-21.1.jar", "${tectonicAuditDir.get()}/lithostitched-1.8.1-neoforge-21.1.jar")
@@ -42,6 +47,7 @@ dependencies {
 }
 tasks.named('test', Test) {
     useJUnitPlatform()
+    if (infinityRouterAudit.isPresent()) systemProperty 'tyr.infinity.audit', infinityRouterAudit.get()
     filter {
         includeTestsMatching (cavePickerAudit ? '*NativePickerControl' : (tectonicAuditDir.isPresent() ? '*TectonicRegistryControl' : '*NativeVanillaBiomeControl'))
         includeTestsMatching 'io.github.heatwaveqc.tyr.utilities.*'
