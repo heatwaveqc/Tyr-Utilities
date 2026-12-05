@@ -42,9 +42,9 @@ jobs:
     concurrency:
       group: tyr-native-integration-local
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@d45fed5b3b96b9ad993ba90de9e62097e9dcab15
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@2e9ff86b9e02b745abffb5deb353436cb49c40ba
     with:
-      tooling_sha: 'd45fed5b3b96b9ad993ba90de9e62097e9dcab15'
+      tooling_sha: '2e9ff86b9e02b745abffb5deb353436cb49c40ba'
   execute:
     if: >-
       github.repository == 'heatwaveqc/Tyr-Utilities' &&
@@ -69,9 +69,9 @@ jobs:
     concurrency:
       group: tyr-native-integration-local
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@d45fed5b3b96b9ad993ba90de9e62097e9dcab15
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@2e9ff86b9e02b745abffb5deb353436cb49c40ba
     with:
-      tooling_sha: 'd45fed5b3b96b9ad993ba90de9e62097e9dcab15'
+      tooling_sha: '2e9ff86b9e02b745abffb5deb353436cb49c40ba'
   revoke:
     if: >-
       github.repository == 'heatwaveqc/Tyr-Utilities' &&
@@ -90,6 +90,19 @@ jobs:
     concurrency:
       group: tyr-native-integration-local
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@d45fed5b3b96b9ad993ba90de9e62097e9dcab15
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@2e9ff86b9e02b745abffb5deb353436cb49c40ba
     with:
-      tooling_sha: 'd45fed5b3b96b9ad993ba90de9e62097e9dcab15'
+      tooling_sha: '2e9ff86b9e02b745abffb5deb353436cb49c40ba'
+  main_ci:
+    if: ${{ needs.execute.outputs.main_sha != '' }}
+    needs: execute
+    permissions:
+      contents: read
+      actions: write
+      checks: read
+      pull-requests: read
+      issues: read
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-main-ci.yml@2e9ff86b9e02b745abffb5deb353436cb49c40ba
+    with:
+      tooling_sha: '2e9ff86b9e02b745abffb5deb353436cb49c40ba'
+      source_sha: ${{ needs.execute.outputs.main_sha }}

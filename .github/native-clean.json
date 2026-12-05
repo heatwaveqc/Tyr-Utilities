@@ -1,8 +1,5 @@
 {
   "allow_clean_advance": false,
-  "allowed_paths": [
-    "docs/native-integration-acceptance.md"
-  ],
   "authorization": {
     "allowed_app_ids": [
       null,
@@ -13,7 +10,7 @@
     "mode": "issue-comment"
   },
   "baseline": {
-    "evidence": "https://github.com/heatwaveqc/Tyr-Utilities/issues/11#issuecomment-7426293452",
+    "evidence": "https://github.com/heatwaveqc/Tyr-Utilities/issues/11#issuecomment-7443671119",
     "no_bypass": true,
     "rules": [
       {
@@ -58,7 +55,7 @@
       }
     ],
     "ruleset_id": 28529278,
-    "verified_at": "2026-12-04T22:44:53Z"
+    "verified_at": "2026-12-05T19:03:35Z"
   },
   "caller": "native-clean.yml",
   "candidate_workflow_blob": "3b425e92bf7fd09c4c7350b384f2e44cf77601f5",
@@ -111,8 +108,13 @@
     ],
     "repository_id": 1479845401
   },
+  "production_policy": {
+    "excluded_paths": [],
+    "kind": "module",
+    "schema": 1
+  },
   "repository": "heatwaveqc/Tyr-Utilities",
-  "schema": 1,
+  "schema": 2,
   "target": "main",
-  "tooling_sha": "d45fed5b3b96b9ad993ba90de9e62097e9dcab15"
+  "tooling_sha": "2e9ff86b9e02b745abffb5deb353436cb49c40ba"
 }
