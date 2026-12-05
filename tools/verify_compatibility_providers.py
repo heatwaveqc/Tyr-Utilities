@@ -37,6 +37,10 @@ def validate_jar(path, pin):
     with path.open("rb") as stream:
         actual = hashlib.file_digest(stream, pin["algorithm"]).hexdigest()
     require(actual == pin["digest"] and zipfile.is_zipfile(path), "Provider bytes changed: " + path.name)
+    for algorithm, digest in pin.get("publisherHashes", {}).items():
+        require(algorithm in {"sha1", "sha256", "sha512"}, "Unsupported publisher digest")
+        with path.open("rb") as stream:
+            require(hashlib.file_digest(stream, algorithm).hexdigest() == digest, "Publisher digest mismatch: " + path.name)
 
 def fetch(pin, dest):
     path = dest / pin["filename"]
@@ -93,7 +97,7 @@ TARGETS = {
         "com.klikli_dev.occultism.common.entity.spirit.demonicpartner.DemonicPartner": ["mobInteract(net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand)"],
     },
     "botania-revived": {
-        "velrondevs.botania.common.item.ItemBackedInventory": ["net.minecraft.world.item.ItemStack stack;", "setChanged()"],
+        "velrondevs.botania.common.item.ItemBackedInventory": ["extends net.minecraft.world.SimpleContainer", "private final net.minecraft.world.item.ItemStack stack;", "setChanged()"],
     },
     "extra-botany-revived": {
         "velrondevs.extrabotany.client.gui.handbag.MiniHandbagMenu": ["MiniHandbagMenu(int, net.minecraft.world.entity.player.Inventory, net.minecraft.world.item.ItemStack)", "quickMoveStack(net.minecraft.world.entity.player.Player, int)", "private static final int BAG_START = 4;", "private static final int BAG_END = 28;", "net/minecraft/world/inventory/Slot", "MiniHandbagItem.getInventory"],
@@ -136,6 +140,15 @@ def audit(pins, dest):
         if pin["slug"] not in TARGETS:
             continue
         actual = loader_versions(dest / pin["filename"])
+        if pin["slug"] in {"botania-revived", "extra-botany-revived", "neovitae"}:
+            with zipfile.ZipFile(dest / pin["filename"]) as jar:
+                metadata = next(n for n in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml") if n in jar.namelist())
+                doc = tomllib.loads(jar.read(metadata).decode("utf-8-sig"))
+                print("NATIVE DEPENDENCIES", pin["slug"], json.dumps(doc.get("dependencies", {}), sort_keys=True, default=str), flush=True)
+                if pin["slug"] == "neovitae":
+                    print("FLASK RESOURCE CANDIDATES", json.dumps(sorted(n for n in jar.namelist() if "flask" in n.lower() and (n.endswith(".class") or n.endswith(".json")))), flush=True)
+                if pin["slug"] == "botania-revived":
+                    print("BOTANIA INVENTORY CANDIDATES", json.dumps(sorted(n for n in jar.namelist() if n.endswith(".class") and ("ItemBackedInventory" in n or "FlowerPouch" in n or "PetalPouch" in n))), flush=True)
         print("LOADER", pin["slug"], json.dumps(actual, sort_keys=True), flush=True)
         require(not (versions.keys() & actual.keys()), "Duplicate audited mod ID")
         versions.update(actual)
@@ -162,6 +175,22 @@ def audit(pins, dest):
             for needle in expected:
                 require(needle in out, f"Native ABI mismatch: {slug}!{target}: {needle}")
             print("PASS exact provider ABI", slug, target, flush=True)
+    # Botania 3.0.1 introduces a native petal-only subclass. Do not replace
+    # that override with an unrestricted base-container hook. Confirm the
+    # new class and its slot-specific predicate in the exact locked artifact.
+    with zipfile.ZipFile(by_slug["botania-revived"]) as jar:
+        petal = [n for n in jar.namelist() if n.endswith("/PetalPouchItem$1.class")]
+    require(len(petal) == 1, "Missing or ambiguous native Petal Pouch implementation")
+    target = petal[0][:-6].replace("/", ".")
+    out = subprocess.run(["javap", "-classpath", str(by_slug["botania-revived"]), "-p", "-c", "-s", target], check=True, capture_output=True, text=True, timeout=45).stdout
+    for needle in ("extends velrondevs.botania.common.item.ItemBackedInventory", "canPlaceItem(int, net.minecraft.world.item.ItemStack)", "getItemForSlot"):
+        require(needle in out, "Native Petal Pouch restriction changed: " + needle)
+    print("PASS native Petal Pouch slot-specific override", target, flush=True)
+    # Verify the three exact protected flask item resource identities remain.
+    with zipfile.ZipFile(by_slug["neovitae"]) as jar:
+        for item in ("alchemy_flask", "alchemy_flask_throwable", "alchemy_flask_lingering"):
+            require("assets/neovitae/models/item/" + item + ".json" in jar.namelist(), "Missing protected flask resource: " + item)
+    print("PASS three Neo Vitae flask resource identities (not runtime registry proof)", flush=True)
     print("PASS provider metadata, 19 unique optional/vanilla mixin registrations and exact native ABI; no game boot or transformation claimed", flush=True)
 
 def main():

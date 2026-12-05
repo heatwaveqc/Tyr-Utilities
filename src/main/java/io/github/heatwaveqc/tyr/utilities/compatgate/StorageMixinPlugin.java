@@ -8,8 +8,8 @@ public final class StorageMixinPlugin extends ExactProviderMixinPlugin {
             Map.entry("PortableStorageShulkerHopperMixin", Map.of()),
             Map.entry("PortableStorageMalumPouchMixin", Map.of("malum", "1.8.2")),
             Map.entry("PortableStorageOccultismSatchelMixin", Map.of("occultism", "1.227.0")),
-            Map.entry("PortableStorageBotaniaBackedInventoryMixin", Map.of("botania", "2.0.2", "extrabotany", "1.0.4")),
-            Map.entry("PortableStorageMiniHandbagMenuMixin", Map.of("botania", "2.0.2", "extrabotany", "1.0.4"))
+            Map.entry("PortableStorageBotaniaBackedInventoryMixin", Map.of("botania", "3.0.1", "extrabotany", "1.0.4")),
+            Map.entry("PortableStorageMiniHandbagMenuMixin", Map.of("botania", "3.0.1", "extrabotany", "1.0.4"))
         );
     }
 }
