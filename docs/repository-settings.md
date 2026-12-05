@@ -4,7 +4,7 @@ Canonical local nonsecret administrative readback for `heatwaveqc/Tyr-Utilities`
 
 ## Verified scalar settings
 
-`TYR_NATIVE_INTEGRATION_ENABLED` is verified **unset** (null below), not an unknown value: authenticated direct GET returned 404 and the successful complete repository-variable inventory omitted it. Unset is a disabled state under the reviewed installation contract. No settings were changed during this readback. No environment variable scope was changed or inferred. Release enablement and secret values are outside this snapshot.
+Owner confirmed repository Actions variable `TYR_NATIVE_INTEGRATION_ENABLED` is set to literal **true** via GitHub UI, recorded at 2026-12-05T04:16:00Z in [the activation readback](https://github.com/heatwaveqc/Tyr-Utilities/issues/11#issuecomment-7431720333). The connector cannot independently read the privileged variable endpoint; actual hosted no-grant execution must corroborate this value before any native grant. Other scalar receipts retain their original verification times. No other settings changes were requested or reported. Release enablement and secret values are outside this snapshot.
 
 <!-- tyr-settings:begin -->
 ```json
@@ -50,12 +50,12 @@ Canonical local nonsecret administrative readback for `heatwaveqc/Tyr-Utilities`
     },
     "actions.variable.TYR_NATIVE_INTEGRATION_ENABLED": {
       "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Tyr-Utilities/issues/11#issuecomment-7426293452",
+      "evidence": "https://github.com/heatwaveqc/Tyr-Utilities/issues/11#issuecomment-7431720333",
       "kind": "nonsecret",
-      "value": null,
-      "verified_at": "2026-12-04T22:44:53Z",
+      "value": "true",
+      "verified_at": "2026-12-05T04:16:00Z",
       "verified_by": "heatwaveqc",
-      "workstream": "Codex Standards #103 administrative rollout"
+      "workstream": "Owner UI readback / ecosystem integration activation #103"
     },
     "repository.allow_auto_merge": {
       "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
