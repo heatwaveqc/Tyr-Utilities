@@ -16,6 +16,7 @@ public final class SafeSpawnMod {
                 .map(mod -> "3.2.3".equals(mod.getModInfo().getVersion().toString())).orElse(false)) {
             io.github.heatwaveqc.tyr.utilities.compat.GoetySoulAbsorberCapability.register(bus);
         }
+        bus.addListener(EventPriority.LOWEST, io.github.heatwaveqc.tyr.utilities.worldgen.InfinityRouterPack::onAddPackFinders);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST,SafeSpawnHandler::onCreateSpawn);
     }
 }

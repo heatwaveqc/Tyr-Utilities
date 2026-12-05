@@ -58,7 +58,7 @@
     "verified_at": "2026-12-05T19:03:35Z"
   },
   "caller": "native-clean.yml",
-  "candidate_workflow_blob": "3b425e92bf7fd09c4c7350b384f2e44cf77601f5",
+  "candidate_workflow_blob": "351876a051e0416cf6eb034e10b009fe98c7346d",
   "integrator_ids": [
     22598785
   ],
@@ -85,7 +85,7 @@
           "Retain verification evidence"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "3b425e92bf7fd09c4c7350b384f2e44cf77601f5",
+        "workflow_blob": "351876a051e0416cf6eb034e10b009fe98c7346d",
         "workflow_id": 437551179
       },
       {
@@ -99,10 +99,11 @@
           "Fetch two pinned test-only dependencies and verify SHA512",
           "Sample native mod-loaded worldgen registries (NO SERVER BOOT)",
           "Fetch exact Infinity Cave test-only pin",
-          "Verify production compatibility mixin with exact providers (NO SERVER BOOT)"
+          "Verify production compatibility mixin with exact providers (NO SERVER BOOT)",
+          "Verify locally generated router against frozen TMM C3 oracle (NO SERVER BOOT)"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "3b425e92bf7fd09c4c7350b384f2e44cf77601f5",
+        "workflow_blob": "351876a051e0416cf6eb034e10b009fe98c7346d",
         "workflow_id": 437551179
       }
     ],
