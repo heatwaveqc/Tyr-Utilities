@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   module:
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/standalone-module-ci.yml@435defefd2cf2c76c8b69cf7926afdbd2f3ca2a2
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/standalone-module-ci.yml@c5fd03c6516afba909746b770f08370b91c051a7
     with:
       gradle_version: '9.2.1'
       mod_id: tmm_safe_spawn
@@ -32,6 +32,8 @@ jobs:
           cache-read-only: ${{ github.ref != 'refs/heads/main' || (github.event_name != 'push' && github.event_name != 'workflow_dispatch') }}
           gradle-home-cache-includes: |
             caches/modules-2
+      - name: Exercise bounded diagnostic helper
+        run: python3 -m unittest discover -s tests -p test_bounded_diagnostics.py
       - name: Fetch two pinned test-only dependencies and verify SHA512
         run: |
           set -euo pipefail
@@ -44,7 +46,7 @@ jobs:
           echo '6c02b8b269269d5aa84cb03bf824a1b5d52838e806c2fec8727eb4049925592dac9bb65c996858751fbb722f22ac59c4be09860e1f01e8f7b97c95be3faf7a57  lithostitched-1.8.1-neoforge-21.1.jar' | sha512sum -c
       - name: Sample native mod-loaded worldgen registries (NO SERVER BOOT)
         working-directory: .
-        run: gradle --no-daemon test -PtectonicAuditDir="$RUNNER_TEMP/tectonic-audit"
+        run: python3 scripts/bounded_diagnostics.py run "$RUNNER_TEMP/utilities-diagnostics/tectonic-registry.log" -- gradle --no-daemon test -PtectonicAuditDir="$RUNNER_TEMP/tectonic-audit"
 
       - name: Fetch exact Infinity Cave test-only pin
         run: |
@@ -54,7 +56,7 @@ jobs:
           echo 'e96cb77cf8fb3ff1fa6af7bd08a57e5cad017be3917b91b3ecec781d5886f7c137d84a3e4f3bb90d2d7500e9ff2d678663dea3060fa803e024a439a26a4125a3  infinity_cave-0.7-NeoForge-1.21.1.jar' | sha512sum -c
       - name: Verify production compatibility mixin with exact providers (NO SERVER BOOT)
         working-directory: .
-        run: gradle --no-daemon test -PtectonicAuditDir="$RUNNER_TEMP/tectonic-audit" -PcavePickerAudit
+        run: python3 scripts/bounded_diagnostics.py run "$RUNNER_TEMP/utilities-diagnostics/cave-picker.log" -- gradle --no-daemon test -PtectonicAuditDir="$RUNNER_TEMP/tectonic-audit" -PcavePickerAudit
 
       - name: Verify locally generated router against frozen TMM C3 oracle (NO SERVER BOOT)
         run: |
@@ -92,4 +94,12 @@ jobs:
           (d/"semantic-router.json").write_text(semantic)
           print("C3_SEMANTIC_SHA256",c["expected_semantic_sha256"])
           PY
-          gradle --no-daemon test -PtectonicAuditDir="$dir" -PcavePickerAudit -PinfinityRouterAudit="$dir"
+          python3 scripts/bounded_diagnostics.py run "$RUNNER_TEMP/utilities-diagnostics/infinity-router.log" -- gradle --no-daemon test -PtectonicAuditDir="$dir" -PcavePickerAudit -PinfinityRouterAudit="$dir"
+      - name: Retain independent worldgen diagnostic evidence
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: utilities-worldgen-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/utilities-diagnostics/
+          retention-days: 30
+          if-no-files-found: ignore
