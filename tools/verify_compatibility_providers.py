@@ -10,6 +10,7 @@ import sys
 import tomllib
 from urllib.parse import urlparse
 import zipfile
+from compatibility_inventory import verify_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = ROOT / "src/main/java/io/github/heatwaveqc/tyr/utilities"
@@ -135,6 +136,7 @@ TARGETS = {
 
 def audit(pins, dest):
     versions = {}
+    provider_versions = {}
     by_slug = {p["slug"]: dest / p["filename"] for p in pins}
     for pin in pins:
         if pin["slug"] not in TARGETS:
@@ -152,22 +154,8 @@ def audit(pins, dest):
         print("LOADER", pin["slug"], json.dumps(actual, sort_keys=True), flush=True)
         require(not (versions.keys() & actual.keys()), "Duplicate audited mod ID")
         versions.update(actual)
-    seen = set()
-    for config_path in sorted(RES.glob("tyr_utilities_*.mixins.json")):
-        config = json.loads(config_path.read_text(encoding="utf-8"))
-        plugin = JAVA / "compatgate" / (config["plugin"].split(".")[-1] + ".java")
-        plugin_source = plugin.read_text(encoding="utf-8")
-        entries = dict(re.findall(r'Map\.entry\("([^"]+)", Map\.of\(([^)]*)\)\)', plugin_source))
-        names = set(config["mixins"])
-        require(len(names) == len(config["mixins"]) and not names & seen and names == entries.keys(), "Missing or duplicate feature-local gate: " + config_path.name)
-        seen.update(names)
-        require(config["required"] and config["injectors"]["defaultRequire"] == 1, "Non-strict mixin config")
-        require(config_path.name in (RES / "META-INF/neoforge.mods.toml").read_text(encoding="utf-8"), "Unregistered mixin configuration")
-        for mixin, entry in entries.items():
-            require((JAVA / "mixin" / (mixin + ".java")).is_file(), "Missing implementation: " + mixin)
-            for mod_id, version in re.findall(r'"([^"]+)",\s*"([^"]+)"', entry):
-                require(versions.get(mod_id) == version, f"Gate mismatch: {mixin} {mod_id} expected {version}, pinned loader reports {versions.get(mod_id)}")
-    require(len(seen) == 19, "Incomplete compatibility hook inventory")
+        provider_versions[pin["slug"]] = actual
+    gated = verify_inventory(ROOT, provider_versions, TARGETS)
     require(versions.get("goety") == "3.2.3", "Goety native registration version drift")
     for slug, classes in TARGETS.items():
         for target, expected in classes.items():
@@ -191,7 +179,7 @@ def audit(pins, dest):
         for item in ("alchemy_flask", "alchemy_flask_throwable", "alchemy_flask_lingering"):
             require("assets/neovitae/models/item/" + item + ".json" in jar.namelist(), "Missing protected flask resource: " + item)
     print("PASS three Neo Vitae flask resource identities (not runtime registry proof)", flush=True)
-    print("PASS provider metadata, 19 unique optional/vanilla mixin registrations and exact native ABI; no game boot or transformation claimed", flush=True)
+    print(f"PASS provider metadata, {len(gated)} unique gated mixin registrations and exact native ABI; no game boot or transformation claimed", flush=True)
 
 def main():
     require(len(sys.argv) == 3 and sys.argv[1] in {"compile", "audit"}, "usage: verify_compatibility_providers.py compile|audit DIR")

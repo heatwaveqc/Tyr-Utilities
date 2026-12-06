@@ -74,7 +74,7 @@ def verifiedProviderDir = layout.buildDirectory.dir('verified-compile-providers'
 def python = providers.gradleProperty('pythonCommand').orElse(org.gradle.internal.os.OperatingSystem.current().isWindows() ? 'python' : 'python3')
 def verifyCompileProviders = tasks.register('verifyCompileProviders', Exec) {
     inputs.file(providerLock)
-    inputs.file('tools/verify_compatibility_providers.py')
+    inputs.files('tools/verify_compatibility_providers.py', 'tools/compatibility_inventory.py')
     outputs.files(providerPins.findAll { it.compile }.collect { verifiedProviderDir.map { dir -> dir.file(it.filename) } })
     outputs.upToDateWhen { false }
     commandLine python.get(), 'tools/verify_compatibility_providers.py', 'compile', verifiedProviderDir.get().asFile.absolutePath
@@ -83,10 +83,15 @@ dependencies {
     compileOnly files(providerPins.findAll { it.compile }.collect { pin -> verifiedProviderDir.map { dir -> dir.file(pin.filename) } })
 }
 tasks.named('compileJava') { dependsOn verifyCompileProviders }
+def verifyCompatibilityInventoryTests = tasks.register('verifyCompatibilityInventoryTests', Exec) {
+    inputs.files('tools/compatibility_inventory.py', 'tools/test_compatibility_inventory.py')
+    commandLine python.get(), '-m', 'unittest', 'discover', '-s', 'tools', '-p', 'test_compatibility_inventory.py'
+}
 def auditProviderAbi = tasks.register('auditProviderAbi', Exec) {
+    dependsOn verifyCompatibilityInventoryTests
     dependsOn verifyCompileProviders
     inputs.file(providerLock)
-    inputs.file('tools/verify_compatibility_providers.py')
+    inputs.files('tools/verify_compatibility_providers.py', 'tools/compatibility_inventory.py')
     inputs.dir('src/main/java')
     inputs.dir('src/main/resources')
     commandLine python.get(), 'tools/verify_compatibility_providers.py', 'audit', verifiedProviderDir.get().asFile.absolutePath
