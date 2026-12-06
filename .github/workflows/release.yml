@@ -43,12 +43,12 @@ jobs:
       contents: write
       actions: read
       issues: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@6ec22a706c92dccd41e747c3783e56c44e54627f
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@435defefd2cf2c76c8b69cf7926afdbd2f3ca2a2
     with:
       mode: ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }}
       gradle_version: '9.2.1'
       mod_id: tmm_safe_spawn
-      ci_pin: a7d47e9fabad6511c7e1958d24a6c1c1f7a18d22
+      ci_pin: 435defefd2cf2c76c8b69cf7926afdbd2f3ca2a2
       bridge_request: ${{ inputs.bridge_request || '' }}
       console_issue: '8'
       version: ${{ inputs.version || '' }}
