@@ -12,7 +12,7 @@
       "workflows": {
         "module-ci.yml": {
           "allowed_skipped": [],
-          "blob": "351876a051e0416cf6eb034e10b009fe98c7346d",
+          "blob": "9bfe7492910651c1f663ce34376d8382ae0df12f",
           "jobs": [
             "module / verify",
             "tectonic-registry-check"
