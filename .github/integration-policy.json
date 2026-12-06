@@ -12,7 +12,7 @@
       "workflows": {
         "module-ci.yml": {
           "allowed_skipped": [],
-          "blob": "9bfe7492910651c1f663ce34376d8382ae0df12f",
+          "blob": "93da0e0c36a67c6980e680e1901a4d64323c4fbe",
           "jobs": [
             "module / verify",
             "tectonic-registry-check"
@@ -37,6 +37,7 @@
         "Checkout exact candidate",
         "Verify checkout and toolchain selection",
         "Compile, run module checks, build local JAR",
+        "Retain separate bounded-CI diagnostic evidence",
         "Verify tests, JAR metadata and record artifact provenance",
         "Retain verification evidence"
       ]

@@ -58,7 +58,7 @@
     "verified_at": "2026-12-05T19:03:35Z"
   },
   "caller": "native-clean.yml",
-  "candidate_workflow_blob": "9bfe7492910651c1f663ce34376d8382ae0df12f",
+  "candidate_workflow_blob": "93da0e0c36a67c6980e680e1901a4d64323c4fbe",
   "integrator_ids": [
     22598785
   ],
@@ -81,11 +81,12 @@
           "Checkout exact candidate",
           "Verify checkout and toolchain selection",
           "Compile, run module checks, build local JAR",
+          "Retain separate bounded-CI diagnostic evidence",
           "Verify tests, JAR metadata and record artifact provenance",
           "Retain verification evidence"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "9bfe7492910651c1f663ce34376d8382ae0df12f",
+        "workflow_blob": "93da0e0c36a67c6980e680e1901a4d64323c4fbe",
         "workflow_id": 437551179
       },
       {
@@ -96,14 +97,16 @@
           "Run actions/checkout@v4",
           "Run actions/setup-java@v4",
           "Run gradle/actions/setup-gradle@v4",
+          "Exercise bounded diagnostic helper",
           "Fetch two pinned test-only dependencies and verify SHA512",
           "Sample native mod-loaded worldgen registries (NO SERVER BOOT)",
           "Fetch exact Infinity Cave test-only pin",
           "Verify production compatibility mixin with exact providers (NO SERVER BOOT)",
-          "Verify locally generated router against frozen TMM C3 oracle (NO SERVER BOOT)"
+          "Verify locally generated router against frozen TMM C3 oracle (NO SERVER BOOT)",
+          "Retain independent worldgen diagnostic evidence"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "9bfe7492910651c1f663ce34376d8382ae0df12f",
+        "workflow_blob": "93da0e0c36a67c6980e680e1901a4d64323c4fbe",
         "workflow_id": 437551179
       }
     ],

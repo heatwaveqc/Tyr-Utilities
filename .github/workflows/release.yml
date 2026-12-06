@@ -48,7 +48,7 @@ jobs:
       mode: ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }}
       gradle_version: '9.2.1'
       mod_id: tmm_safe_spawn
-      ci_pin: 435defefd2cf2c76c8b69cf7926afdbd2f3ca2a2
+      ci_pin: c5fd03c6516afba909746b770f08370b91c051a7
       bridge_request: ${{ inputs.bridge_request || '' }}
       console_issue: '8'
       version: ${{ inputs.version || '' }}
