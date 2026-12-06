@@ -58,7 +58,7 @@
     "verified_at": "2026-12-05T19:03:35Z"
   },
   "caller": "native-clean.yml",
-  "candidate_workflow_blob": "93da0e0c36a67c6980e680e1901a4d64323c4fbe",
+  "candidate_workflow_blob": "b2c693a5a75e5aab5c0e407602f852551ad1fa9c",
   "integrator_ids": [
     22598785
   ],
@@ -76,18 +76,26 @@
       {
         "app_id": 15368,
         "context": "module / verify",
-        "identity_format": "module-commit-v1",
+        "identity_format": "module-scope-v1",
         "required_steps": [
           "Checkout exact candidate",
           "Verify checkout and toolchain selection",
+          "Classify exact candidate and verify full baseline"
+        ],
+        "workflow": "module-ci.yml",
+        "workflow_blob": "b2c693a5a75e5aab5c0e407602f852551ad1fa9c",
+        "workflow_id": 437551179,
+        "allowed_skipped_steps": [
+          "Retain Markdown-only validation evidence",
+          "Run actions/setup-java@v4",
+          "Run gradle/actions/setup-gradle@v4",
           "Compile, run module checks, build local JAR",
           "Retain separate bounded-CI diagnostic evidence",
           "Verify tests, JAR metadata and record artifact provenance",
-          "Retain verification evidence"
-        ],
-        "workflow": "module-ci.yml",
-        "workflow_blob": "93da0e0c36a67c6980e680e1901a4d64323c4fbe",
-        "workflow_id": 437551179
+          "Retain verification evidence",
+          "Post Run gradle/actions/setup-gradle@v4",
+          "Post Run actions/setup-java@v4"
+        ]
       },
       {
         "app_id": 15368,
@@ -106,7 +114,7 @@
           "Retain independent worldgen diagnostic evidence"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "93da0e0c36a67c6980e680e1901a4d64323c4fbe",
+        "workflow_blob": "b2c693a5a75e5aab5c0e407602f852551ad1fa9c",
         "workflow_id": 437551179
       }
     ],
@@ -120,5 +128,5 @@
   "repository": "heatwaveqc/Tyr-Utilities",
   "schema": 2,
   "target": "main",
-  "tooling_sha": "a3d02b950e4a28458d606fdf96c8640b732ff215"
+  "tooling_sha": "d2c0c3bf339dc53b7a30ef6e0a99a45ca74f795c"
 }
