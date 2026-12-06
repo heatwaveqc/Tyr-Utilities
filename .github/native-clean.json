@@ -58,7 +58,7 @@
     "verified_at": "2026-12-05T19:03:35Z"
   },
   "caller": "native-clean.yml",
-  "candidate_workflow_blob": "351876a051e0416cf6eb034e10b009fe98c7346d",
+  "candidate_workflow_blob": "9bfe7492910651c1f663ce34376d8382ae0df12f",
   "integrator_ids": [
     22598785
   ],
@@ -85,7 +85,7 @@
           "Retain verification evidence"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "351876a051e0416cf6eb034e10b009fe98c7346d",
+        "workflow_blob": "9bfe7492910651c1f663ce34376d8382ae0df12f",
         "workflow_id": 437551179
       },
       {
@@ -103,7 +103,7 @@
           "Verify locally generated router against frozen TMM C3 oracle (NO SERVER BOOT)"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "351876a051e0416cf6eb034e10b009fe98c7346d",
+        "workflow_blob": "9bfe7492910651c1f663ce34376d8382ae0df12f",
         "workflow_id": 437551179
       }
     ],
