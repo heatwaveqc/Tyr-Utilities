@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Runs inside the existing exact five-provider generated-router registry fixture; no server boot. */
 public final class NativeSafeSpawnControl {
-    // Diagnostic comparison only: production SafeSpawnConfig remains 30 seconds.
+    // Match the approved production budget for native surface acceptance.
     private static final int DIAGNOSTIC_BUDGET_MS=60000;
     private NativeSafeSpawnControl(){}
     public static void run(BiomeSource source,Holder<NoiseGeneratorSettings> holder,
@@ -27,6 +27,8 @@ public final class NativeSafeSpawnControl {
         var height=LevelHeightAccessor.create(min,max-min);
         var settings=SafeSpawnSearch.Settings.defaults();
         var positive=new HashSet<String>();
+        var outcomes=new java.util.ArrayList<String>();
+        var failures=new java.util.ArrayList<Long>();
         for(long seed:new long[]{42,424242,8675309}) {
             var state=RandomState.create(noise,noises,seed);
             var sampler=state.sampler();
@@ -53,10 +55,13 @@ public final class NativeSafeSpawnControl {
             var result=SafeSpawnSearch.find(origin,seed,settings,oracle,land,
                 p->true,locator,deadline::check);
             assertEquals(result.status()==SafeSpawnSearch.Status.FOUND,result.position().isPresent());
-            System.out.println("NATIVE_SAFE_SPAWN_C3 seed="+seed+" height=["+min+","+max+") sea="+sea+
+            String outcome="NATIVE_SAFE_SPAWN_C3 seed="+seed+" height=["+min+","+max+") sea="+sea+
                 " budgetMs="+DIAGNOSTIC_BUDGET_MS+" status="+result.status()+" point="+result.position()+" candidates="+result.candidatesChecked()+" rawSamples="+oracle.samples()+
                 " columns="+oracle.cachedColumns()+" probes="+result.probes()+" locatorCalls="+locator.calls()+" elapsedMs="+deadline.elapsedMillis()+
-                " nativeTerrainPrecheckOnly=true");
+                " nativeTerrainPrecheckOnly=true";
+            System.out.println(outcome);
+            outcomes.add(outcome);
+            if(result.status()!=SafeSpawnSearch.Status.FOUND)failures.add(seed);
             if(seed==42) {
                 var baselineDeadline=new SafeSpawnSearch.Deadline(DIAGNOSTIC_BUDGET_MS);
                 var baseline=MinecraftBiomeOracle.createForHeightRange(source,sampler,settings,60000000,700000,min,max,sea,baselineDeadline::check);
@@ -67,6 +72,18 @@ public final class NativeSafeSpawnControl {
                     " probes="+old.probes()+" elapsedMs="+baselineDeadline.elapsedMillis());
             }
         }
+        // Publish only our bounded, numeric/enum diagnostic rows; no workflow changes.
+        String summary=System.getenv("GITHUB_STEP_SUMMARY");
+        if(summary!=null&&!summary.isBlank()) {
+            try {
+                java.nio.file.Files.writeString(java.nio.file.Path.of(summary),
+                    "\n### Native Safe Spawn C3 (modeled biome/terrain)\n\n```text\n"+String.join("\n",outcomes)+"\n```\n",
+                    java.nio.file.StandardOpenOption.CREATE,java.nio.file.StandardOpenOption.APPEND);
+            } catch(java.io.IOException error) {
+                System.out.println("Native Safe Spawn summary unavailable: "+error.getClass().getSimpleName());
+            }
+        }
         assertEquals(settings.exclusions().keySet(),positive,"native positive controls required for both ocean IDs");
+        assertTrue(failures.isEmpty(),"Native surface search did not find a modeled candidate for seeds "+failures);
     }
 }

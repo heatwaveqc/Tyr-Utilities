@@ -25,7 +25,7 @@ public final class SafeSpawnConfig {
         MAX_TERRAIN=b.defineInRange("maxTerrainCandidates",32,1,128);
         MAX_SEARCH_MILLIS=b.comment("Cooperative elapsed work budget for initial Safe Spawn selection.",
             "Checked between native operations; an individual synchronous terrain call may overrun.")
-            .defineInRange("maxSearchMillis",30000,1,120000);
+            .defineInRange("maxSearchMillis",60000,1,120000);
         SEARCH_UNDERGROUND=b.comment("Search every vertical biome layer instead of only the exposed surface.")
             .define("searchUnderground",false);
         OPTIMIZED_OCEANS=b.comment("Use water-surface sampling for frozen/deep frozen ocean exclusions.",
