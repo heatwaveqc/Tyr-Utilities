@@ -111,32 +111,32 @@ public final class SafeSpawnSearch {
         Budget budget = new Budget(s.maxProbes());
         int checked = 0;
         try {
-        for (Point p : candidates(origin, seed, s, checkpoint)) {
-            checkpoint.run();
-            boolean land = cheapLand.test(p);
-            checkpoint.run();
-            if (!land) continue;
-            checked++;
-            if (max > 0) {
-                // Locator is only a rejection accelerator; every miss still
-                // goes through conservative tile verification.
-                boolean hit = locator.hasNearbyExcludedBiome(p);
+            for (Point p : candidates(origin, seed, s, checkpoint)) {
                 checkpoint.run();
-                if (hit) continue;
-                Check coarse = scan(p, max, STRIDE, oracle, budget, checkpoint);
-                if (coarse == Check.BUDGET) return result(Status.PROBE_BUDGET_EXHAUSTED, null, budget, checked);
-                if (coarse == Check.REJECTED) continue;
-                Check dense = scan(p, max, 1, oracle, budget, checkpoint);
-                if (dense == Check.BUDGET) return result(Status.PROBE_BUDGET_EXHAUSTED, null, budget, checked);
-                if (dense == Check.REJECTED) continue;
+                boolean land = cheapLand.test(p);
+                checkpoint.run();
+                if (!land) continue;
+                checked++;
+                if (max > 0) {
+                    // Locator is only a rejection accelerator; every miss still
+                    // goes through conservative tile verification.
+                    boolean hit = locator.hasNearbyExcludedBiome(p);
+                    checkpoint.run();
+                    if (hit) continue;
+                    Check coarse = scan(p, max, STRIDE, oracle, budget, checkpoint);
+                    if (coarse == Check.BUDGET) return result(Status.PROBE_BUDGET_EXHAUSTED, null, budget, checked);
+                    if (coarse == Check.REJECTED) continue;
+                    Check dense = scan(p, max, 1, oracle, budget, checkpoint);
+                    if (dense == Check.BUDGET) return result(Status.PROBE_BUDGET_EXHAUSTED, null, budget, checked);
+                    if (dense == Check.REJECTED) continue;
+                }
+                checkpoint.run();
+                boolean verified = verifiedLand.test(p);
+                checkpoint.run();
+                if (verified) return result(Status.FOUND, p, budget, checked);
             }
             checkpoint.run();
-            boolean verified = verifiedLand.test(p);
-            checkpoint.run();
-            if (verified) return result(Status.FOUND, p, budget, checked);
-        }
-        checkpoint.run();
-        return result(Status.NO_CANDIDATE, null, budget, checked);
+            return result(Status.NO_CANDIDATE, null, budget, checked);
         } catch (ElapsedBudgetExceeded expired) {
             return result(Status.TIME_BUDGET_EXHAUSTED, null, budget, checked);
         }

@@ -77,7 +77,7 @@ public final class SafeSpawnHandler {
                     if(tested.incrementAndGet()>SafeSpawnConfig.MAX_TERRAIN.get())
                         throw new SafeSpawnSearch.OracleBudgetExceeded("terrain candidate limit");
                     deadline.check();
-                    BlockPos pos=validateLand(level,p);
+                    BlockPos pos=validateLand(level,p,deadline);
                     deadline.check();
                     if(pos==null || !insideBorder(level,event.getSettings(),p)) return false;
                     // Guard the actual generated starting biome as well as the noise scan.
@@ -131,17 +131,24 @@ public final class SafeSpawnHandler {
     }
 
     /** Only called after the exclusion scan; generates at most the bounded candidate areas. */
-    private static BlockPos validateLand(ServerLevel level,SafeSpawnSearch.Point p) {
+    private static BlockPos validateLand(ServerLevel level,SafeSpawnSearch.Point p,SafeSpawnSearch.Deadline deadline) {
+        deadline.check();
         int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.x(),p.z());
+        deadline.check();
         if(y<=level.getMinBuildHeight() || y+1>=level.getMaxBuildHeight()) return null;
         var feet=new BlockPos(p.x(),y,p.z());
         var below=feet.below();
         BlockState ground=level.getBlockState(below);
+        deadline.check();
         if(!ground.isFaceSturdy(level,below,Direction.UP) || !ground.getFluidState().isEmpty()
             || ground.is(Blocks.MAGMA_BLOCK) || ground.is(Blocks.CACTUS)
             || ground.is(Blocks.CAMPFIRE) || ground.is(Blocks.SOUL_CAMPFIRE)
             || ground.is(Blocks.POWDER_SNOW) || ground.is(BlockTags.FIRE)) return null;
-        if(!level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir()) return null;
+        deadline.check();
+        if(!level.getBlockState(feet).isAir()) return null;
+        deadline.check();
+        if(!level.getBlockState(feet.above()).isAir()) return null;
+        deadline.check();
         return feet;
     }
 }

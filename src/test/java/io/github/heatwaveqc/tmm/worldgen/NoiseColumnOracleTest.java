@@ -51,11 +51,17 @@ public final class NoiseColumnOracleTest {
             deadline.check();
             return 0;
         },-64,320,62,1500,60000000,700000);
-        var expired = find(new Point(0,0),42,Settings.defaults(),costly,p->true,
+        // Force coarse success to reproduce the observed dense-scan bottleneck.
+        TileOracle denseOnly = new TileOracle() {
+            public int coarseExclusionRadius(int x, int z) { return 0; }
+            public int exclusionRadius(int x, int z) { return costly.exclusionRadius(x,z); }
+        };
+        var expired = find(new Point(0,0),42,Settings.defaults(),denseOnly,p->true,
             p->{throw new AssertionError("terrain after incomplete scan");},p->false,deadline::check);
         expect(expired.status()==Status.TIME_BUDGET_EXHAUSTED && expired.position().isEmpty(),
             "costly oracle cannot certify incomplete scan");
-        expect(costly.samples()==10,"deadline stops raw work at ten simulated milliseconds");
+        expect(costly.samples()==10 && costly.cachedColumns()==0,
+            "deadline stops inside first full-height column before caching partial results");
         System.out.println("NoiseColumnOracle regression checks passed");
     }
 }
