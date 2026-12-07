@@ -38,12 +38,57 @@ permissions:
   actions: read
   issues: read
 jobs:
+  # Validate the unchanged native-controller projections whenever a release
+  # caller changes; this is a read-only PR rehearsal, never a release action.
+  validate-native-projections:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Checkout immutable integration generator
+        uses: actions/checkout@v4
+        with:
+          repository: heatwaveqc/Tyr-Development-Standards
+          ref: d2c0c3bf339dc53b7a30ef6e0a99a45ca74f795c
+          path: integration-tools
+          persist-credentials: false
+      - name: Validate native configuration and actual CI workflow blob
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          printf '{}\n' > "$work/qa.json"
+          printf '{"module-ci.yml":"Module CI"}\n' > "$work/workflows.json"
+          python3 integration-tools/scripts/provision_native_integration.py \
+            --config .github/native-clean.json --policy .github/integration-policy.json \
+            --qa "$work/qa.json" --settings-mirror docs/repository-settings.md \
+            --workflow-names "$work/workflows.json" \
+            --tooling-sha d2c0c3bf339dc53b7a30ef6e0a99a45ca74f795c --output "$work/generated"
+          python3 - "$work/generated" <<'PY'
+          import json, pathlib, subprocess, sys
+          root = pathlib.Path(sys.argv[1])
+          for name in (".github/native-clean.json", ".github/integration-policy.json"):
+              assert json.loads((root / name).read_text()) == json.loads(pathlib.Path(name).read_text()), name
+          config = json.loads(pathlib.Path(".github/native-clean.json").read_text())
+          policy = json.loads(pathlib.Path(".github/integration-policy.json").read_text())
+          actual = subprocess.check_output(["git", "rev-parse", "HEAD:.github/workflows/module-ci.yml"], text=True).strip()
+          assert config["candidate_workflow_blob"] == actual
+          assert all(g["workflow_blob"] == actual for g in config["native_profile"]["gates"])
+          assert policy["ordinary_policy"]["main"]["workflows"]["module-ci.yml"]["blob"] == actual
+          print("PASS exact native generator and candidate CI workflow projections", actual)
+          PY
   release:
     permissions:
       contents: write
       actions: read
       issues: read
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@435defefd2cf2c76c8b69cf7926afdbd2f3ca2a2
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/module-release.yml@36e5713e7b2de10575a1bc8d4064c3e01ddba1be
     with:
       mode: ${{ github.event_name == 'release' && 'verify' || inputs.mode || 'rehearse' }}
       gradle_version: '9.2.1'
