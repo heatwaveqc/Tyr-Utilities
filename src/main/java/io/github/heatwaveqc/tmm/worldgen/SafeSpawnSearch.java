@@ -44,6 +44,10 @@ public final class SafeSpawnSearch {
             return exclusionRadius(tileX, tileZ);
         }
     }
+    public interface MeasuredOracle extends TileOracle {
+        long samples();
+        int cachedColumns();
+    }
     /** Positive hits may reject a candidate; a miss never establishes safety. */
     @FunctionalInterface public interface CandidateLocator {
         boolean hasNearbyExcludedBiome(Point candidate);

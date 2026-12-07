@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class SafeSpawnConfig {
     private SafeSpawnConfig() {}
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, OPTIMIZED_OCEANS, STRICT;
+    public static final ModConfigSpec.BooleanValue ENABLED, OPTIMIZED_OCEANS, SEARCH_UNDERGROUND, STRICT;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUSIONS;
     public static final ModConfigSpec.IntValue SEARCH_RADIUS, CANDIDATE_STEP, MAX_COLUMNS, MAX_TERRAIN, MAX_SEARCH_MILLIS;
     public static final ModConfigSpec.LongValue MAX_TILE_PROBES, MAX_NOISE_SAMPLES;
@@ -26,8 +26,10 @@ public final class SafeSpawnConfig {
         MAX_SEARCH_MILLIS=b.comment("Cooperative elapsed work budget for initial Safe Spawn selection.",
             "Checked between native operations; an individual synchronous terrain call may overrun.")
             .defineInRange("maxSearchMillis",30000,1,120000);
-        OPTIMIZED_OCEANS=b.comment("Use the tested sea-surface biome band only for the two frozen ocean IDs",
-            "and compatible noise generators. Disable for conservative full-height checking.")
+        SEARCH_UNDERGROUND=b.comment("Search every vertical biome layer instead of only the exposed surface.")
+            .define("searchUnderground",false);
+        OPTIMIZED_OCEANS=b.comment("Use water-surface sampling for frozen/deep frozen ocean exclusions.",
+            "False retains the legacy explicit full-height opt-out; prefer searchUnderground for new configs.")
             .define("optimizedFrozenOceans",true);
         STRICT=b.comment("Provisional failure policy: false logs an explicit uncertified vanilla fallback;",
             "true aborts world creation if no verified spawn can be selected.").define("strict",false);

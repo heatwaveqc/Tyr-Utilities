@@ -71,6 +71,15 @@ public final class InfinityRouterTest {
                     var registries=layers.replaceFrom(RegistryLayer.WORLDGEN,worldgen).compositeAccess();
                     var settings=registries.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(ResourceKey.create(Registries.NOISE_SETTINGS,ResourceLocation.fromNamespaceAndPath("infinity_cave","overworld"))).value();
                     assertEquals(-128,settings.noiseSettings().minY());assertEquals(448,settings.noiseSettings().height());
+                    if(attempt==0) {
+                        var preset=registries.lookupOrThrow(Registries.WORLD_PRESET)
+                            .getOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value();
+                        io.github.heatwaveqc.tmm.worldgen.NativeSafeSpawnControl.run(
+                            preset.createWorldDimensions().overworld().getBiomeSource(),
+                            registries.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(ResourceKey.create(
+                                Registries.NOISE_SETTINGS,ResourceLocation.fromNamespaceAndPath("infinity_cave","overworld"))),
+                            registries.lookupOrThrow(Registries.NOISE));
+                    }
                 }
             }
             System.out.println("INFINITY_NATIVE_ROUTER_PASS "+InfinityRouter.semanticDigest(generated));

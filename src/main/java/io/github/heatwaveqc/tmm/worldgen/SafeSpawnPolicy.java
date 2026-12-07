@@ -33,6 +33,13 @@ public final class SafeSpawnPolicy {
         return Map.copyOf(result);
     }
 
+    public enum SearchMode { WATER_SURFACE, TERRAIN_SURFACE, FULL_HEIGHT }
+    /** Legacy explicit opt-out remains full height; arbitrary surface targets use terrain height. */
+    public static SearchMode searchMode(boolean underground,boolean legacyOptimized,boolean waterCompatible) {
+        if (underground || !legacyOptimized) return SearchMode.FULL_HEIGHT;
+        return waterCompatible ? SearchMode.WATER_SURFACE : SearchMode.TERRAIN_SURFACE;
+    }
+
     /** Restrict optimized mode to the two explicitly validated target IDs. */
     public static boolean useOceanBand(Map<String,Integer> exclusions, boolean enabled,
                                        boolean compatibleGenerator) {

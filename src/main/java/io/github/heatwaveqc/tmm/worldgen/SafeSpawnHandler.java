@@ -50,13 +50,14 @@ public final class SafeSpawnHandler {
         BlockPos[] accepted={null};
         SafeSpawnSearch.Result result=null;
         SafeSpawnSearch.Point origin=null;
-        NoiseColumnOracle oracle=null;
+        SafeSpawnSearch.MeasuredOracle oracle=null;
         MinecraftBiomeLocator locator=null;
-        boolean optimized=MinecraftBiomeOracle.optimizedMode(level,settings,SafeSpawnConfig.OPTIMIZED_OCEANS.get());
+        var mode=SafeSpawnPolicy.searchMode(SafeSpawnConfig.SEARCH_UNDERGROUND.get(),
+            SafeSpawnConfig.OPTIMIZED_OCEANS.get(),MinecraftBiomeOracle.optimizedMode(level,settings,true));
         LOG.info("TMM safe spawn start: seed={}, generator={}, biomeSource={}, height=[{},{}), sea={}, mode={}, exclusions={}, searchRadius={}, step={}, maxProbes={}, maxSamples={}, maxColumns={}, maxTerrain={}, maxSearchMillis={}, strict={}",
             level.getSeed(),generator.getClass().getName(),generator.getBiomeSource().getClass().getName(),
             level.getMinBuildHeight(),level.getMaxBuildHeight(),generator.getSeaLevel(),
-            optimized?"frozen-ocean water-surface":"full-height",settings.exclusions(),
+            mode,settings.exclusions(),
             settings.searchRadius(),settings.candidateStep(),settings.maxProbes(),
             SafeSpawnConfig.MAX_NOISE_SAMPLES.get(),SafeSpawnConfig.MAX_COLUMNS.get(),
             SafeSpawnConfig.MAX_TERRAIN.get(),SafeSpawnConfig.MAX_SEARCH_MILLIS.get(),SafeSpawnConfig.STRICT.get());
@@ -66,8 +67,8 @@ public final class SafeSpawnHandler {
             deadline.check();
             var chunk=new ChunkPos(initial);
             origin=new SafeSpawnSearch.Point(chunk.getMiddleBlockX(),chunk.getMiddleBlockZ());
-            oracle=MinecraftBiomeOracle.createForSearch(level,settings,SafeSpawnConfig.MAX_NOISE_SAMPLES.get(),
-                SafeSpawnConfig.MAX_COLUMNS.get(),optimized,deadline::check);
+            oracle=MinecraftBiomeOracle.createConfigured(level,settings,SafeSpawnConfig.MAX_NOISE_SAMPLES.get(),
+                SafeSpawnConfig.MAX_COLUMNS.get(),mode,deadline::check);
             locator=new MinecraftBiomeLocator(level,settings,deadline::check);
             result=SafeSpawnSearch.find(origin,level.getSeed(),settings,oracle,
                 p->insideBorder(level,event.getSettings(),p)
@@ -85,7 +86,7 @@ public final class SafeSpawnHandler {
                     if(biome.isEmpty() || settings.exclusions().getOrDefault(biome.get().location().toString(),0)>0) return false;
                     accepted[0]=pos;
                     return true;
-                },locator,deadline::check);
+                },mode==SafeSpawnPolicy.SearchMode.TERRAIN_SURFACE ? p->false : locator,deadline::check);
         } catch(SafeSpawnSearch.OracleBudgetExceeded | SafeSpawnSearch.ElapsedBudgetExceeded e) {
             fallback(e.getMessage());
             return;
@@ -113,7 +114,7 @@ public final class SafeSpawnHandler {
         }
         LOG.info("TMM safe spawn selected {} from origin {}; seed preserved; probes={}, terrain checks={}, elapsedMs={}",
             pos,origin,result.probes(),tested.get(),deadline.elapsedMillis());
-        LOG.info("TMM safe spawn verification mode={}",MinecraftBiomeOracle.optimizedMode(level,settings,SafeSpawnConfig.OPTIMIZED_OCEANS.get())?"frozen-ocean water-surface":"full-height");
+        LOG.info("TMM safe spawn verification mode={}",mode);
     }
 
     private static void fallback(String reason) {
