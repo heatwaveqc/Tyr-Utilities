@@ -62,6 +62,18 @@ public final class NoiseColumnOracleTest {
             "costly oracle cannot certify incomplete scan");
         expect(costly.samples()==10 && costly.cachedColumns()==0,
             "deadline stops inside first full-height column before caching partial results");
+        var surface = new TerrainSurfaceOracle((x,y,z)->y<0?16:0,
+            (x,z)->80,-128,320,16,1000,100,()->{});
+        expect(surface.exclusionRadius(0,0)==0,"underground-only target ignored in terrain-surface mode");
+        var elevated = new TerrainSurfaceOracle((x,y,z)->y==20?16:0,
+            (x,z)->80,-128,320,16,1000,100,()->{});
+        expect(elevated.exclusionRadius(0,0)==16,"arbitrary exposed high-altitude target detected");
+        var jitter = new TerrainSurfaceOracle((x,y,z)->x==-1&&z==-1&&y==19?16:0,
+            (x,z)->80,-128,320,16,1000,100,()->{});
+        expect(jitter.exclusionRadius(0,0)==16,"surface zoom corner included");
+        var empty = new TerrainSurfaceOracle((x,y,z)->0,
+            (x,z)->-128,-128,320,16,1000,100,()->{});
+        expect(empty.exclusionRadius(0,0)<0,"unknown surface fails closed");
         System.out.println("NoiseColumnOracle regression checks passed");
     }
 }

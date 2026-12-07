@@ -126,7 +126,7 @@ public final class MinecraftBiomeOracle {
             generator.getSeaLevel(),checkpoint);
     }
 
-    private static NoiseColumnOracle createForHeightRange(BiomeSource source,Climate.Sampler sampler,
+    public static NoiseColumnOracle createForHeightRange(BiomeSource source,Climate.Sampler sampler,
             SafeSpawnSearch.Settings settings,long maxSamples,int maxColumns,
             int minY,int maxYExclusive,int seaLevel,Runnable checkpoint) {
         return new NoiseColumnOracle(radiusSampler(source,sampler,settings,checkpoint),
@@ -138,16 +138,16 @@ public final class MinecraftBiomeOracle {
     private static NoiseColumnOracle.QuartRadius radiusSampler(BiomeSource source,Climate.Sampler sampler,
             SafeSpawnSearch.Settings settings,Runnable checkpoint) {
         Map<String, Integer> exclusions = settings.exclusions();
-         // Cache holder-to-radius mapping to avoid allocating a registry ID string
+        // Cache holder-to-radius mapping to avoid allocating a registry ID string
         // for every climate sample. Direct/unkeyed biome holders are unknown.
         Map<Holder<Biome>, Integer> radii = new HashMap<>();
         return (x, y, z) -> {
-                checkpoint.run();
-                int radius = radii.computeIfAbsent(source.getNoiseBiome(x, y, z, sampler),
-                    holder -> holder.unwrapKey().map(key ->
-                        exclusions.getOrDefault(key.location().toString(), 0)).orElse(-1));
-                checkpoint.run();
-                return radius;
-            };
+            checkpoint.run();
+            int radius = radii.computeIfAbsent(source.getNoiseBiome(x, y, z, sampler),
+                holder -> holder.unwrapKey().map(key ->
+                    exclusions.getOrDefault(key.location().toString(), 0)).orElse(-1));
+            checkpoint.run();
+            return radius;
+        };
     }
 }
