@@ -14,6 +14,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Runs inside the existing exact five-provider generated-router registry fixture; no server boot. */
 public final class NativeSafeSpawnControl {
+    // Diagnostic comparison only: production SafeSpawnConfig remains 30 seconds.
+    private static final int DIAGNOSTIC_BUDGET_MS=60000;
     private NativeSafeSpawnControl(){}
     public static void run(BiomeSource source,Holder<NoiseGeneratorSettings> holder,
             HolderGetter<NormalNoise.NoiseParameters> noises) {
@@ -43,7 +45,7 @@ public final class NativeSafeSpawnControl {
             }
             var initial=new ChunkPos(sampler.findSpawnPosition());
             var origin=new SafeSpawnSearch.Point(initial.getMiddleBlockX(),initial.getMiddleBlockZ());
-            var deadline=new SafeSpawnSearch.Deadline(30000);
+            var deadline=new SafeSpawnSearch.Deadline(DIAGNOSTIC_BUDGET_MS);
             var oracle=MinecraftBiomeOracle.createWaterSurface(source,sampler,settings,60000000,700000,min,max,sea,deadline::check);
             var locator=new MinecraftBiomeLocator(source,sampler,sea,seed,settings,deadline::check);
             java.util.function.Predicate<SafeSpawnSearch.Point> land=
@@ -52,15 +54,15 @@ public final class NativeSafeSpawnControl {
                 p->true,locator,deadline::check);
             assertEquals(result.status()==SafeSpawnSearch.Status.FOUND,result.position().isPresent());
             System.out.println("NATIVE_SAFE_SPAWN_C3 seed="+seed+" height=["+min+","+max+") sea="+sea+
-                " status="+result.status()+" point="+result.position()+" rawSamples="+oracle.samples()+
+                " budgetMs="+DIAGNOSTIC_BUDGET_MS+" status="+result.status()+" point="+result.position()+" candidates="+result.candidatesChecked()+" rawSamples="+oracle.samples()+
                 " columns="+oracle.cachedColumns()+" probes="+result.probes()+" locatorCalls="+locator.calls()+" elapsedMs="+deadline.elapsedMillis()+
                 " nativeTerrainPrecheckOnly=true");
             if(seed==42) {
-                var baselineDeadline=new SafeSpawnSearch.Deadline(30000);
+                var baselineDeadline=new SafeSpawnSearch.Deadline(DIAGNOSTIC_BUDGET_MS);
                 var baseline=MinecraftBiomeOracle.createForHeightRange(source,sampler,settings,60000000,700000,min,max,sea,baselineDeadline::check);
                 var baselineLocator=new MinecraftBiomeLocator(source,sampler,sea,seed,settings,baselineDeadline::check);
                 var old=SafeSpawnSearch.find(origin,seed,settings,baseline,land,p->true,baselineLocator,baselineDeadline::check);
-                System.out.println("NATIVE_SAFE_SPAWN_C3_FULL_HEIGHT seed="+seed+" status="+old.status()+
+                System.out.println("NATIVE_SAFE_SPAWN_C3_FULL_HEIGHT seed="+seed+" budgetMs="+DIAGNOSTIC_BUDGET_MS+" status="+old.status()+" candidates="+old.candidatesChecked()+
                     " rawSamples="+baseline.samples()+" columns="+baseline.cachedColumns()+
                     " probes="+old.probes()+" elapsedMs="+baselineDeadline.elapsedMillis());
             }
