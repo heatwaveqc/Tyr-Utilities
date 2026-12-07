@@ -37,6 +37,25 @@ public final class SafeSpawnSearchTest {
         expect(find(ZERO,42,small,(x,z)->{throw new AssertionError("nonland probed");},p->false,p->true).status()==Status.NO_CANDIDATE,"skip nonland");
         expect(candidates(ZERO,42,small).stream().allMatch(p->p.x()*p.x()+p.z()*p.z()<=1024),"bounded candidate disk");
         try { settings(-1,0,1); throw new AssertionError("negative radius accepted"); } catch(IllegalArgumentException expected) {}
-        System.out.println("SafeSpawnSearch: 15 regression checks passed");
+        // A controllable monotonic clock models expensive native operations without flaky sleeps.
+        var time = new java.util.concurrent.atomic.AtomicLong();
+        var deadline = new Deadline(10,time::get);
+        Result expired = find(ZERO,42,small,(x,z)->0,
+            p->{time.addAndGet(10_000_000); return true;},p->{throw new AssertionError("terrain after deadline");},
+            p->{throw new AssertionError("locator after deadline");},deadline::check);
+        expect(expired.status()==Status.TIME_BUDGET_EXHAUSTED && expired.position().isEmpty(),"cheap terrain timeout");
+        time.set(0);
+        expired = find(ZERO,42,small,(x,z)->{throw new AssertionError("scan after deadline");},
+            p->true,p->true,p->{time.addAndGet(10_000_000);return false;},deadline::check);
+        expect(expired.status()==Status.TIME_BUDGET_EXHAUSTED && expired.position().isEmpty(),"locator timeout");
+        time.set(0);
+        expired = find(ZERO,42,small,(x,z)->0,p->true,
+            p->{time.addAndGet(10_000_000);return true;},p->false,deadline::check);
+        expect(expired.status()==Status.TIME_BUDGET_EXHAUSTED && expired.position().isEmpty(),"late terrain success not certified");
+        time.set(10_000_000);
+        expired = find(ZERO,42,small,(x,z)->0,p->{throw new AssertionError("candidate after timeout");},
+            p->true,p->false,deadline::check);
+        expect(expired.status()==Status.TIME_BUDGET_EXHAUSTED && expired.probes()==0,"expired before enumeration");
+        System.out.println("SafeSpawnSearch regression checks passed");
     }
 }

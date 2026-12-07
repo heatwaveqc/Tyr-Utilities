@@ -29,6 +29,10 @@ public final class SafeSpawnPolicyTest {
             SafeSpawnPolicy.parse(List.of("minecraft:frozen_ocean=1500","minecraft:frozen_ocean=250"));
             throw new AssertionError("duplicate accepted");
         } catch(IllegalArgumentException expected) {}
-        System.out.println("SafeSpawnPolicy: 12 regression checks passed");
+        expect(SafeSpawnPolicy.searchMode(false,true,true)==SafeSpawnPolicy.SearchMode.WATER_SURFACE,"default water surface");
+        expect(SafeSpawnPolicy.searchMode(false,true,false)==SafeSpawnPolicy.SearchMode.TERRAIN_SURFACE,"arbitrary surface");
+        expect(SafeSpawnPolicy.searchMode(true,true,true)==SafeSpawnPolicy.SearchMode.FULL_HEIGHT,"explicit underground toggle");
+        expect(SafeSpawnPolicy.searchMode(false,false,true)==SafeSpawnPolicy.SearchMode.FULL_HEIGHT,"legacy explicit full height");
+        System.out.println("SafeSpawnPolicy regression checks passed");
     }
 }

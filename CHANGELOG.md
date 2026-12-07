@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3-dev
+
+- Safe Spawn defaults to surface biome exclusion, with explicit underground search and legacy full-height compatibility.
+- Correct water-surface scanning for extended-height Infinity Cave worlds; retain the configured exclusion radii and conservative biome zoom coverage.
+- Bound startup search with a configurable 60-second cooperative deadline and explicit uncertified fallback or strict abort; report effective configuration and work counters.
+- Combine exact-provider native worldgen and Safe Spawn acceptance tests; require successful modeled surface candidates on fixed seeds. Full generated-world acceptance remains downstream.
+
 ## 0.1.2-dev — locally generated Infinity Cave compatibility
 
 - Optional in-memory native server-data pack generated from the consumer's five hash-locked installed provider archives, before worldgen registry loading; absent/disabled config does nothing.

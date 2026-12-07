@@ -12,7 +12,7 @@ import java.util.Objects;
  * hide an excluded biome. This can reject additional safe surface locations.
  * The adapter must use the same noise resolver as actual new chunk creation.
  */
-public final class NoiseColumnOracle implements SafeSpawnSearch.TileOracle {
+public final class NoiseColumnOracle implements SafeSpawnSearch.MeasuredOracle {
     @FunctionalInterface public interface QuartRadius {
         /** Zero for allowed, negative for unknown, positive exclusion radius. */
         int sample(int quartX, int quartY, int quartZ);

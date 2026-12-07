@@ -42,6 +42,38 @@ public final class NoiseColumnOracleTest {
             0,8,0,16,10000,1000);
         result = find(new Point(0,0),42,settings,hidden,p->true,p->true);
         expect(result.status()==Status.NO_CANDIDATE,"coarse result cannot certify spawn");
-        System.out.println("NoiseColumnOracle: 11 regression checks passed");
+        // Costly full-height raw oracle: stop inside a tile, not after millions of samples.
+        var time = new java.util.concurrent.atomic.AtomicLong();
+        var deadline = new Deadline(10,time::get);
+        var costly = new NoiseColumnOracle((x,y,z)->{
+            deadline.check();
+            time.addAndGet(1_000_000);
+            deadline.check();
+            return 0;
+        },-64,320,62,1500,60000000,700000);
+        // Force coarse success to reproduce the observed dense-scan bottleneck.
+        TileOracle denseOnly = new TileOracle() {
+            public int coarseExclusionRadius(int x, int z) { return 0; }
+            public int exclusionRadius(int x, int z) { return costly.exclusionRadius(x,z); }
+        };
+        var expired = find(new Point(0,0),42,Settings.defaults(),denseOnly,p->true,
+            p->{throw new AssertionError("terrain after incomplete scan");},p->false,deadline::check);
+        expect(expired.status()==Status.TIME_BUDGET_EXHAUSTED && expired.position().isEmpty(),
+            "costly oracle cannot certify incomplete scan");
+        expect(costly.samples()==10 && costly.cachedColumns()==0,
+            "deadline stops inside first full-height column before caching partial results");
+        var surface = new TerrainSurfaceOracle((x,y,z)->y<0?16:0,
+            (x,z)->80,-128,320,16,1000,100,()->{});
+        expect(surface.exclusionRadius(0,0)==0,"underground-only target ignored in terrain-surface mode");
+        var elevated = new TerrainSurfaceOracle((x,y,z)->y==20?16:0,
+            (x,z)->80,-128,320,16,1000,100,()->{});
+        expect(elevated.exclusionRadius(0,0)==16,"arbitrary exposed high-altitude target detected");
+        var jitter = new TerrainSurfaceOracle((x,y,z)->x==-1&&z==-1&&y==19?16:0,
+            (x,z)->80,-128,320,16,1000,100,()->{});
+        expect(jitter.exclusionRadius(0,0)==16,"surface zoom corner included");
+        var empty = new TerrainSurfaceOracle((x,y,z)->0,
+            (x,z)->-128,-128,320,16,1000,100,()->{});
+        expect(empty.exclusionRadius(0,0)<0,"unknown surface fails closed");
+        System.out.println("NoiseColumnOracle regression checks passed");
     }
 }
