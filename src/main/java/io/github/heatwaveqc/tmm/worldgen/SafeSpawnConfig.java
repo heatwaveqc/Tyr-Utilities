@@ -9,7 +9,7 @@ public final class SafeSpawnConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ENABLED, OPTIMIZED_OCEANS, STRICT;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUSIONS;
-    public static final ModConfigSpec.IntValue SEARCH_RADIUS, CANDIDATE_STEP, MAX_COLUMNS, MAX_TERRAIN;
+    public static final ModConfigSpec.IntValue SEARCH_RADIUS, CANDIDATE_STEP, MAX_COLUMNS, MAX_TERRAIN, MAX_SEARCH_MILLIS;
     public static final ModConfigSpec.LongValue MAX_TILE_PROBES, MAX_NOISE_SAMPLES;
     static {
         var b=new ModConfigSpec.Builder();
@@ -23,6 +23,9 @@ public final class SafeSpawnConfig {
         MAX_NOISE_SAMPLES=b.defineInRange("maxNoiseSamples",60000000L,1L,120000000L);
         MAX_COLUMNS=b.defineInRange("maxCachedColumns",700000,1,1500000);
         MAX_TERRAIN=b.defineInRange("maxTerrainCandidates",32,1,128);
+        MAX_SEARCH_MILLIS=b.comment("Cooperative elapsed work budget for initial Safe Spawn selection.",
+            "Checked between native operations; an individual synchronous terrain call may overrun.")
+            .defineInRange("maxSearchMillis",30000,1,120000);
         OPTIMIZED_OCEANS=b.comment("Use the tested sea-surface biome band only for the two frozen ocean IDs",
             "and compatible noise generators. Disable for conservative full-height checking.")
             .define("optimizedFrozenOceans",true);

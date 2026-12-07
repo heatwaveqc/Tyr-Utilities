@@ -36,9 +36,7 @@ public final class MinecraftBiomeOracle {
             SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns, boolean optimized,
             java.util.function.Predicate<SafeSpawnSearch.Point> cheapLand,
             java.util.function.Predicate<SafeSpawnSearch.Point> verifiedLand) {
-        var oracle = optimizedMode(level,settings,optimized)
-            ? createSeaSurfaceDiagnostic(level,settings,maxSamples,maxColumns)
-            : create(level, settings, maxSamples, maxColumns);
+        var oracle = createForSearch(level,settings,maxSamples,maxColumns,optimized,() -> {});
         var locator = new MinecraftBiomeLocator(level, settings);
         return SafeSpawnSearch.find(origin, level.getSeed(), settings, oracle,
             cheapLand, verifiedLand, locator);
@@ -47,7 +45,7 @@ public final class MinecraftBiomeOracle {
     public static NoiseColumnOracle create(ServerLevel level, SafeSpawnSearch.Settings settings,
                                            long maxSamples, int maxColumns) {
         return createForHeightRange(level, settings, maxSamples, maxColumns,
-            level.getMinBuildHeight(), level.getMaxBuildHeight());
+            level.getMinBuildHeight(), level.getMaxBuildHeight(), () -> {});
     }
 
     /**
@@ -57,17 +55,31 @@ public final class MinecraftBiomeOracle {
      */
     public static NoiseColumnOracle createSeaSurfaceDiagnostic(ServerLevel level,
             SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns) {
+        return createSeaSurfaceDiagnostic(level,settings,maxSamples,maxColumns,() -> {});
+    }
+
+    public static NoiseColumnOracle createForSearch(ServerLevel level,
+            SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns,
+            boolean optimized, Runnable checkpoint) {
+        return optimizedMode(level,settings,optimized)
+            ? createSeaSurfaceDiagnostic(level,settings,maxSamples,maxColumns,checkpoint)
+            : createForHeightRange(level,settings,maxSamples,maxColumns,
+                level.getMinBuildHeight(),level.getMaxBuildHeight(),checkpoint);
+    }
+
+    private static NoiseColumnOracle createSeaSurfaceDiagnostic(ServerLevel level,
+            SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns, Runnable checkpoint) {
         int waterY = level.getChunkSource().getGenerator().getSeaLevel() - 1;
         int minQuart = Math.floorDiv(level.getMinBuildHeight(), 4);
         int maxQuart = Math.floorDiv(level.getMaxBuildHeight()-1, 4);
         int low = Math.clamp(Math.floorDiv(waterY-2,4), minQuart, maxQuart);
         int high = Math.clamp(Math.floorDiv(waterY-2,4)+1, minQuart, maxQuart);
-        return createForHeightRange(level, settings, maxSamples, maxColumns, low*4, (high+1)*4);
+        return createForHeightRange(level, settings, maxSamples, maxColumns, low*4, (high+1)*4, checkpoint);
     }
 
     private static NoiseColumnOracle createForHeightRange(ServerLevel level,
             SafeSpawnSearch.Settings settings, long maxSamples, int maxColumns,
-            int minY, int maxYExclusive) {
+            int minY, int maxYExclusive, Runnable checkpoint) {
         var chunks = level.getChunkSource();
         var generator = chunks.getGenerator();
         BiomeSource source = generator.getBiomeSource();
@@ -78,9 +90,14 @@ public final class MinecraftBiomeOracle {
         // for every climate sample. Direct/unkeyed biome holders are unknown.
         Map<Holder<Biome>, Integer> radii = new HashMap<>();
         return new NoiseColumnOracle(
-            (x, y, z) -> radii.computeIfAbsent(source.getNoiseBiome(x, y, z, sampler),
-                holder -> holder.unwrapKey().map(key ->
-                    exclusions.getOrDefault(key.location().toString(), 0)).orElse(-1)),
+            (x, y, z) -> {
+                checkpoint.run();
+                int radius = radii.computeIfAbsent(source.getNoiseBiome(x, y, z, sampler),
+                    holder -> holder.unwrapKey().map(key ->
+                        exclusions.getOrDefault(key.location().toString(), 0)).orElse(-1));
+                checkpoint.run();
+                return radius;
+            },
             minY, maxYExclusive, generator.getSeaLevel(),
             maxRadius, maxSamples, maxColumns);
     }

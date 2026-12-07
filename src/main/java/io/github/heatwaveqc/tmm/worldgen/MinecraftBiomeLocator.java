@@ -19,9 +19,15 @@ public final class MinecraftBiomeLocator implements SafeSpawnSearch.CandidateLoc
     private final ServerLevel level;
     private final Map<Integer, Set<String>> byRadius = new TreeMap<>();
     private int calls;
+    private final Runnable checkpoint;
 
     public MinecraftBiomeLocator(ServerLevel level, SafeSpawnSearch.Settings settings) {
+        this(level, settings, () -> {});
+    }
+
+    public MinecraftBiomeLocator(ServerLevel level, SafeSpawnSearch.Settings settings, Runnable checkpoint) {
         this.level = level;
+        this.checkpoint = java.util.Objects.requireNonNull(checkpoint);
         settings.exclusions().forEach((id,radius) -> {
             if (radius > 0) byRadius.computeIfAbsent(radius, ignored -> new HashSet<>()).add(id);
         });
@@ -36,14 +42,19 @@ public final class MinecraftBiomeLocator implements SafeSpawnSearch.CandidateLoc
         var sampler = chunks.randomState().sampler();
         int y = generator.getSeaLevel() - 1;
         for (var group : byRadius.entrySet()) {
+            checkpoint.run();
             if (calls >= MAX_CALLS) return false; // fall back to dense verifier
             calls++;
             int radius = group.getKey();
             var hit = source.findBiomeHorizontal(candidate.x(), y, candidate.z(),
                 Math.min(radius, MAX_LOCATOR_RADIUS), QUART_INCREMENT,
-                holder -> holder.unwrapKey().map(key ->
-                    group.getValue().contains(key.location().toString())).orElse(false),
+                holder -> {
+                    checkpoint.run();
+                    return holder.unwrapKey().map(key ->
+                        group.getValue().contains(key.location().toString())).orElse(false);
+                },
                 RandomSource.create(level.getSeed()), true, sampler);
+            checkpoint.run();
             if (hit != null) {
                 var pos = hit.getFirst();
                 long dx = (long)pos.getX() - candidate.x();

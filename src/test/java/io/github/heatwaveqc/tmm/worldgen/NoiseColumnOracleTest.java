@@ -42,6 +42,20 @@ public final class NoiseColumnOracleTest {
             0,8,0,16,10000,1000);
         result = find(new Point(0,0),42,settings,hidden,p->true,p->true);
         expect(result.status()==Status.NO_CANDIDATE,"coarse result cannot certify spawn");
-        System.out.println("NoiseColumnOracle: 11 regression checks passed");
+        // Costly full-height raw oracle: stop inside a tile, not after millions of samples.
+        var time = new java.util.concurrent.atomic.AtomicLong();
+        var deadline = new Deadline(10,time::get);
+        var costly = new NoiseColumnOracle((x,y,z)->{
+            deadline.check();
+            time.addAndGet(1_000_000);
+            deadline.check();
+            return 0;
+        },-64,320,62,1500,60000000,700000);
+        var expired = find(new Point(0,0),42,Settings.defaults(),costly,p->true,
+            p->{throw new AssertionError("terrain after incomplete scan");},p->false,deadline::check);
+        expect(expired.status()==Status.TIME_BUDGET_EXHAUSTED && expired.position().isEmpty(),
+            "costly oracle cannot certify incomplete scan");
+        expect(costly.samples()==10,"deadline stops raw work at ten simulated milliseconds");
+        System.out.println("NoiseColumnOracle regression checks passed");
     }
 }
